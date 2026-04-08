@@ -6,7 +6,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Project Setup** - Initialize project structure and deployment pipeline
+- [x] **Phase 1: Project Setup** - Initialize project structure and deployment pipeline
 - [ ] **Phase 2: Core Display & City Management** - Real-time timezone display with customizable city lists
 - [ ] **Phase 3: Meeting Conversion & Enhancements** - Time input converter and polish features
 
@@ -29,7 +29,7 @@
 
 Plans:
 - [x] 01-01-PLAN.md — Scaffold Vite + React + TS project, configure Tailwind CSS, initialize shadcn/ui, create placeholder app and README
-- [ ] 01-02-PLAN.md — Push to GitHub and deploy to Vercel with CI/CD pipeline
+- [x] 01-02-PLAN.md — Push to GitHub and deploy to Vercel with CI/CD pipeline
 
 ### Phase 2: Core Display & City Management
 
@@ -76,7 +76,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Setup | 0/2 | Planned | - |
+| 1. Project Setup | 2/2 | Complete | 2026-04-08 |
 | 2. Core Display & City Management | 0/0 | Not started | - |
 | 3. Meeting Conversion & Enhancements | 0/0 | Not started | - |
 
