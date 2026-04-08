@@ -1,0 +1,41 @@
+import { useTimezoneStore } from '@/stores/useTimezoneStore'
+import { Clock } from './Clock'
+
+interface ClockListProps {
+  now: number
+}
+
+export function ClockList({ now }: ClockListProps) {
+  const cities = useTimezoneStore((state) => state.cities)
+  const timeFormat = useTimezoneStore((state) => state.timeFormat)
+  const removeCity = useTimezoneStore((state) => state.removeCity)
+
+  // Empty state
+  if (cities.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-16 text-center">
+        <p className="text-lg font-medium text-foreground mb-2">
+          Add a city to get started
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Select cities to track time across your team's locations.
+        </p>
+      </div>
+    )
+  }
+
+  // Non-empty: render clock cards
+  return (
+    <div className="space-y-4">
+      {cities.map((zone) => (
+        <Clock
+          key={zone}
+          zone={zone}
+          now={now}
+          timeFormat={timeFormat}
+          onRemove={() => removeCity(zone)}
+        />
+      ))}
+    </div>
+  )
+}
