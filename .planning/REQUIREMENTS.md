@@ -64,26 +64,26 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISP-01 | Pending | Pending |
-| DISP-02 | Pending | Pending |
-| DISP-03 | Pending | Pending |
-| DISP-04 | Pending | Pending |
-| DISP-05 | Pending | Pending |
-| CITY-01 | Pending | Pending |
-| CITY-02 | Pending | Pending |
-| CITY-03 | Pending | Pending |
-| CITY-04 | Pending | Pending |
-| CONV-01 | Pending | Pending |
-| CONV-02 | Pending | Pending |
-| SHAR-01 | Pending | Pending |
-| SHAR-02 | Pending | Pending |
-| SHAR-03 | Pending | Pending |
+| DISP-01 | Phase 2 | Pending |
+| DISP-02 | Phase 2 | Pending |
+| DISP-03 | Phase 2 | Pending |
+| DISP-04 | Phase 3 | Pending |
+| DISP-05 | Phase 2 | Pending |
+| CITY-01 | Phase 2 | Pending |
+| CITY-02 | Phase 2 | Pending |
+| CITY-03 | Phase 2 | Pending |
+| CITY-04 | Phase 3 | Pending |
+| CONV-01 | Phase 3 | Pending |
+| CONV-02 | Phase 3 | Pending |
+| SHAR-01 | Phase 2 | Pending |
+| SHAR-02 | Phase 3 | Pending |
+| SHAR-03 | Phase 2 | Pending |
 
 **Coverage:**
 - v1 requirements: 14 total
-- Mapped to phases: 0
-- Unmapped: 14 ⚠️
+- Mapped to phases: 14
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-08*
-*Last updated: 2026-04-08 after initial definition*
+*Last updated: 2026-04-08 after roadmap creation*
