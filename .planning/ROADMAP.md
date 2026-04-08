@@ -7,7 +7,7 @@
 ## Phases
 
 - [x] **Phase 1: Project Setup** - Initialize project structure and deployment pipeline
-- [ ] **Phase 2: Core Display & City Management** - Real-time timezone display with customizable city lists
+- [x] **Phase 2: Core Display & City Management** - Real-time timezone display with customizable city lists
 - [ ] **Phase 3: Meeting Conversion & Enhancements** - Time input converter and polish features
 
 ## Phase Details
@@ -57,7 +57,7 @@ Plans:
 
 ### Phase 3: Meeting Conversion & Enhancements
 
-**Goal**: Users can convert meeting times across timezones and access enhanced features
+**Goal**: Users can convert meeting times across timezones and access enhanced features including city groups and URL sharing
 
 **Depends on**: Phase 2
 
@@ -70,7 +70,12 @@ Plans:
   4. User can view clocks with color-coded hour blocks indicating day/night periods
   5. User can save and switch between different city groups for different teams
 
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Meeting planner with mode toggle, time input, timeline slider, and day/night clock tints
+- [ ] 03-02-PLAN.md — City group management and URL sharing with auto-load banner
+- [ ] 03-03-PLAN.md — Visual verification checkpoint for all Phase 3 features
 
 **UI hint**: yes
 
@@ -79,8 +84,8 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Setup | 2/2 | Complete | 2026-04-08 |
-| 2. Core Display & City Management | 0/2 | Planned | - |
-| 3. Meeting Conversion & Enhancements | 0/0 | Not started | - |
+| 2. Core Display & City Management | 2/2 | Complete | 2026-04-08 |
+| 3. Meeting Conversion & Enhancements | 0/3 | Planned | - |
 
 ---
 *Roadmap created: 2026-04-08*
