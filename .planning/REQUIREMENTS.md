@@ -9,17 +9,17 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Time Display
 
-- [ ] **DISP-01**: User can view current time for multiple cities simultaneously with real-time updates
-- [ ] **DISP-02**: User can see date displayed when calendar day differs across timezones
-- [ ] **DISP-03**: User can toggle between 12-hour and 24-hour time format
+- [x] **DISP-01**: User can view current time for multiple cities simultaneously with real-time updates
+- [x] **DISP-02**: User can see date displayed when calendar day differs across timezones
+- [x] **DISP-03**: User can toggle between 12-hour and 24-hour time format
 - [ ] **DISP-04**: User can view clocks with color-coded hour blocks indicating day/night periods
-- [ ] **DISP-05**: Interface adapts to mobile and desktop screens (responsive design)
+- [x] **DISP-05**: Interface adapts to mobile and desktop screens (responsive design)
 
 ### City Management
 
 - [ ] **CITY-01**: User can add cities to their timezone list
-- [ ] **CITY-02**: User can remove cities from their timezone list
-- [ ] **CITY-03**: System accurately handles daylight saving time transitions for all timezones
+- [x] **CITY-02**: User can remove cities from their timezone list
+- [x] **CITY-03**: System accurately handles daylight saving time transitions for all timezones
 - [ ] **CITY-04**: User can save and switch between different city groups for different teams
 
 ### Time Conversion
@@ -29,9 +29,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Sharing & Persistence
 
-- [ ] **SHAR-01**: User's selected cities persist across browser sessions
+- [x] **SHAR-01**: User's selected cities persist across browser sessions
 - [ ] **SHAR-02**: User can share their current view via a URL that others can open to see the same cities and time
-- [ ] **SHAR-03**: User's time format preference (12h/24h) persists across sessions
+- [x] **SHAR-03**: User's time format preference (12h/24h) persists across sessions
 
 ## v2 Requirements
 
@@ -64,20 +64,20 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISP-01 | Phase 2 | Pending |
-| DISP-02 | Phase 2 | Pending |
-| DISP-03 | Phase 2 | Pending |
+| DISP-01 | Phase 2 | Complete |
+| DISP-02 | Phase 2 | Complete |
+| DISP-03 | Phase 2 | Complete |
 | DISP-04 | Phase 3 | Pending |
-| DISP-05 | Phase 2 | Pending |
+| DISP-05 | Phase 2 | Complete |
 | CITY-01 | Phase 2 | Pending |
-| CITY-02 | Phase 2 | Pending |
-| CITY-03 | Phase 2 | Pending |
+| CITY-02 | Phase 2 | Complete |
+| CITY-03 | Phase 2 | Complete |
 | CITY-04 | Phase 3 | Pending |
 | CONV-01 | Phase 3 | Pending |
 | CONV-02 | Phase 3 | Pending |
-| SHAR-01 | Phase 2 | Pending |
+| SHAR-01 | Phase 2 | Complete |
 | SHAR-02 | Phase 3 | Pending |
-| SHAR-03 | Phase 2 | Pending |
+| SHAR-03 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 14 total
