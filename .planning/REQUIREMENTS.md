@@ -17,7 +17,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### City Management
 
-- [ ] **CITY-01**: User can add cities to their timezone list
+- [x] **CITY-01**: User can add cities to their timezone list
 - [x] **CITY-02**: User can remove cities from their timezone list
 - [x] **CITY-03**: System accurately handles daylight saving time transitions for all timezones
 - [ ] **CITY-04**: User can save and switch between different city groups for different teams
@@ -69,7 +69,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DISP-03 | Phase 2 | Complete |
 | DISP-04 | Phase 3 | Pending |
 | DISP-05 | Phase 2 | Complete |
-| CITY-01 | Phase 2 | Pending |
+| CITY-01 | Phase 2 | Complete |
 | CITY-02 | Phase 2 | Complete |
 | CITY-03 | Phase 2 | Complete |
 | CITY-04 | Phase 3 | Pending |

@@ -53,7 +53,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Install Luxon/Zustand, create store and timezone utils, build clock display with header toggle and remove
-- [ ] 02-02-PLAN.md — Add searchable city picker (Combobox) and visual verification checkpoint
+- [x] 02-02-PLAN.md — Add searchable city picker (Combobox) and visual verification checkpoint
 
 ### Phase 3: Meeting Conversion & Enhancements
 
