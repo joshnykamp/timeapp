@@ -25,7 +25,11 @@
   2. Application deploys successfully to production hosting with public URL
   3. CI/CD pipeline runs and deploys changes automatically on commit
 
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold Vite + React + TS project, configure Tailwind CSS, initialize shadcn/ui, create placeholder app and README
+- [ ] 01-02-PLAN.md — Push to GitHub and deploy to Vercel with CI/CD pipeline
 
 ### Phase 2: Core Display & City Management
 
@@ -60,7 +64,7 @@
 **Success Criteria** (what must be TRUE):
   1. User can input a meeting time in their timezone (Dublin) and see converted times for all tracked cities
   2. User can adjust meeting time using a visual timeline/slider and watch all timezones update in real-time
-  3. User can share their current view via a URL that others can open to see the same cities
+  3. User can share their current view via a URL that others can open to see the same cities and time
   4. User can view clocks with color-coded hour blocks indicating day/night periods
   5. User can save and switch between different city groups for different teams
 
@@ -72,7 +76,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Setup | 0/0 | Not started | - |
+| 1. Project Setup | 0/2 | Planned | - |
 | 2. Core Display & City Management | 0/0 | Not started | - |
 | 3. Meeting Conversion & Enhancements | 0/0 | Not started | - |
 
