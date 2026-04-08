@@ -52,10 +52,12 @@ Exceptions: Touch targets minimum 44x44px for remove buttons (accessibility requ
 | Role | Size | Weight | Line Height |
 |------|------|--------|-------------|
 | Display (clock time) | 28px | 600 (semibold) | 1.2 |
-| Title (page header) | 24px | 700 (bold) | 1.2 |
+| Title (page header) | 24px | 600 (semibold) | 1.2 |
 | Heading (city names) | 16px | 600 (semibold) | 1.2 |
 | Body | 14px | 400 (regular) | 1.5 |
 | Label | 14px | 400 (regular) | 1.5 |
+
+**Visual hierarchy:** Primary focal point is the clock time display (28px semibold), which draws attention first on each card. Hierarchy is maintained through size differentiation (28px Display → 24px Title → 16px Heading) using only 2 font weights (400 regular, 600 semibold).
 
 **Source:** Design defaults pre-populated. Display size emphasizes clock readability per CONTEXT.md D-02 (current time large).
 
@@ -69,6 +71,8 @@ Exceptions: Touch targets minimum 44x44px for remove buttons (accessibility requ
 | Secondary (30%) | oklch(1 0 0) | Card backgrounds via shadcn --card token |
 | Accent (10%) | #2563eb (blue-600) | Header background only |
 | Destructive | oklch(0.577 0.245 27.325) | Remove city buttons only (shadcn --destructive token) |
+
+**Color distribution:** Follows 60/30/10 rule — 60% white background (Dominant), 30% card surfaces (Secondary), 10% header accent plus destructive elements.
 
 Accent reserved for: Header background. Clock cards use shadcn Card component with default styling (no accent color on interactive elements).
 
