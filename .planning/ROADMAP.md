@@ -49,9 +49,11 @@ Plans:
   7. User's time format preference persists across browser sessions
   8. Interface works correctly on both mobile and desktop screens
 
-**Plans**: TBD
+**Plans:** 2 plans
 
-**UI hint**: yes
+Plans:
+- [ ] 02-01-PLAN.md — Install Luxon/Zustand, create store and timezone utils, build clock display with header toggle and remove
+- [ ] 02-02-PLAN.md — Add searchable city picker (Combobox) and visual verification checkpoint
 
 ### Phase 3: Meeting Conversion & Enhancements
 
@@ -77,7 +79,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Setup | 2/2 | Complete | 2026-04-08 |
-| 2. Core Display & City Management | 0/0 | Not started | - |
+| 2. Core Display & City Management | 0/2 | Planned | - |
 | 3. Meeting Conversion & Enhancements | 0/0 | Not started | - |
 
 ---
