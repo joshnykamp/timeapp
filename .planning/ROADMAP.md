@@ -28,7 +28,7 @@
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Scaffold Vite + React + TS project, configure Tailwind CSS, initialize shadcn/ui, create placeholder app and README
+- [x] 01-01-PLAN.md — Scaffold Vite + React + TS project, configure Tailwind CSS, initialize shadcn/ui, create placeholder app and README
 - [ ] 01-02-PLAN.md — Push to GitHub and deploy to Vercel with CI/CD pipeline
 
 ### Phase 2: Core Display & City Management
