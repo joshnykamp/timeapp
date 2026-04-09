@@ -5,11 +5,17 @@ interface TimezoneStore {
   cities: string[]
   timeFormat: '12h' | '24h'
   meetingTime: string | null
+  cityGroups: Record<string, { name: string; cities: string[] }>
+  activeGroup: string
   addCity: (city: string) => void
   removeCity: (city: string) => void
   setTimeFormat: (format: '12h' | '24h') => void
   setMeetingTime: (time: string | null) => void
   setCities: (cities: string[]) => void
+  createGroup: (name: string, cities: string[]) => string
+  updateGroup: (id: string, name: string, cities: string[]) => void
+  deleteGroup: (id: string) => void
+  switchGroup: (id: string) => void
 }
 
 export const useTimezoneStore = create<TimezoneStore>()(
@@ -25,6 +31,8 @@ export const useTimezoneStore = create<TimezoneStore>()(
       ],
       timeFormat: '12h',
       meetingTime: null,
+      cityGroups: {},
+      activeGroup: 'default',
       addCity: (city) =>
         set((state) => ({
           cities: state.cities.includes(city)
@@ -38,12 +46,41 @@ export const useTimezoneStore = create<TimezoneStore>()(
       setTimeFormat: (format) => set({ timeFormat: format }),
       setMeetingTime: (time) => set({ meetingTime: time }),
       setCities: (cities) => set({ cities }),
+      createGroup: (name, cities) => {
+        const id = `group-${Date.now()}`
+        set((state) => ({
+          cityGroups: { ...state.cityGroups, [id]: { name, cities } },
+        }))
+        return id
+      },
+      updateGroup: (id, name, cities) =>
+        set((state) => ({
+          cityGroups: { ...state.cityGroups, [id]: { name, cities } },
+        })),
+      deleteGroup: (id) =>
+        set((state) => {
+          const { [id]: _, ...rest } = state.cityGroups
+          return {
+            cityGroups: rest,
+            activeGroup: state.activeGroup === id ? 'default' : state.activeGroup,
+          }
+        }),
+      switchGroup: (id) =>
+        set((state) => {
+          if (id === 'default') {
+            return { activeGroup: 'default' }
+          }
+          const group = state.cityGroups[id]
+          return group ? { activeGroup: id, cities: [...group.cities] } : {}
+        }),
     }),
     {
       name: 'timezone-viewer-storage',
       partialize: (state) => ({
         cities: state.cities,
         timeFormat: state.timeFormat,
+        cityGroups: state.cityGroups,
+        activeGroup: state.activeGroup,
       }),
     }
   )

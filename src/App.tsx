@@ -5,6 +5,7 @@ import { Switch } from '@/components/ui/switch'
 import { ClockList } from '@/components/ClockList'
 import { MeetingPlanner } from '@/components/MeetingPlanner'
 import { ModeToggle } from '@/components/ModeToggle'
+import { CityGroupSwitcher } from '@/components/CityGroupSwitcher'
 
 function App() {
   const [now, setNow] = useState(() => Date.now())
@@ -40,6 +41,7 @@ function App() {
           <h1 className="text-2xl font-semibold">Team Timezone Viewer</h1>
           <div className="flex items-center gap-3">
             <ModeToggle mode={mode} onToggle={handleModeToggle} />
+            <CityGroupSwitcher />
             <span className="text-sm">12h</span>
             <Switch
               checked={timeFormat === '24h'}
