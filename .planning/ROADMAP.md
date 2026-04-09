@@ -35,5 +35,44 @@
 - [ ] **Phase 6: Polish & FOUC Prevention** — Eliminate theme flash and verify accessibility
 
 ---
+
+## Phase Details
+
+### Phase 4: Dark Mode Infrastructure
+**Goal**: App detects and applies OS dark/light mode preference automatically
+**Depends on**: Nothing (v1.0 complete)
+**Requirements**: THEME-01, THEME-03
+**Success Criteria** (what must be TRUE):
+  1. User with OS set to dark mode sees dark theme immediately on first visit
+  2. User with OS set to light mode sees light theme immediately on first visit
+  3. User's theme preference persists after closing and reopening browser
+  4. System preference changes (light to dark or vice versa) update app automatically
+**Plans**: TBD
+
+### Phase 5: Component Styling & Theme Toggle
+**Goal**: All components adapt correctly to light/dark modes and users can manually override theme
+**Depends on**: Phase 4
+**Requirements**: THEME-02, COLOR-01, COLOR-03, COLOR-04, COMP-01, COMP-02, COMP-03, COMP-04
+**Success Criteria** (what must be TRUE):
+  1. User can manually toggle between light, dark, and system preference modes via UI control
+  2. All text remains readable with sufficient contrast in both light and dark modes
+  3. Clock day/night tinting displays appropriately in both light and dark themes
+  4. App header uses monochrome styling without blue accent
+  5. All buttons, inputs, and cards follow minimal design patterns in both themes
+**Plans**: TBD
+
+### Phase 6: Polish & FOUC Prevention
+**Goal**: Theme loads without visual flash and typography hierarchy is refined
+**Depends on**: Phase 5
+**Requirements**: THEME-04, COLOR-02, TYPO-01, TYPO-02, TYPO-03
+**Success Criteria** (what must be TRUE):
+  1. User sees zero flash when loading app (correct theme appears instantly)
+  2. All text meets WCAG AA contrast requirements measured with browser DevTools
+  3. Text hierarchy clearly distinguishes section headings from body text from time display
+  4. Times are readable from arm's length within 2 seconds
+  5. Theme transitions smoothly when user manually switches modes
+**Plans**: TBD
+
+---
 *Roadmap created: 2026-04-08*
 *Last updated: 2026-04-09 (v1.1 milestone started)*
