@@ -4,9 +4,10 @@ import { CityPicker } from './CityPicker'
 
 interface ClockListProps {
   now: number
+  meetingTimestamp?: number | null
 }
 
-export function ClockList({ now }: ClockListProps) {
+export function ClockList({ now, meetingTimestamp }: ClockListProps) {
   const cities = useTimezoneStore((state) => state.cities)
   const timeFormat = useTimezoneStore((state) => state.timeFormat)
   const removeCity = useTimezoneStore((state) => state.removeCity)
@@ -41,7 +42,7 @@ export function ClockList({ now }: ClockListProps) {
           <Clock
             key={zone}
             zone={zone}
-            now={now}
+            now={meetingTimestamp ?? now}
             timeFormat={timeFormat}
             onRemove={() => removeCity(zone)}
           />

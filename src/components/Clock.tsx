@@ -6,7 +6,8 @@ import {
   CardTitle,
   CardContent,
 } from '@/components/ui/card'
-import { formatCityName } from '@/lib/timezones'
+import { formatCityName, isDaytime } from '@/lib/timezones'
+import { cn } from '@/lib/utils'
 
 interface ClockProps {
   zone: string
@@ -32,7 +33,10 @@ export function Clock({ zone, now, timeFormat, onRemove }: ClockProps) {
   const formattedDate = dt.toLocaleString(DateTime.DATE_MED)
 
   return (
-    <Card className="relative">
+    <Card className={cn(
+      "relative transition-colors duration-300",
+      isDaytime(dt) ? "bg-amber-50" : "bg-slate-900/10"
+    )}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-base font-semibold">
           {formatCityName(zone)}

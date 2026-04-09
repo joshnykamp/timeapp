@@ -4,9 +4,12 @@ import { persist } from 'zustand/middleware'
 interface TimezoneStore {
   cities: string[]
   timeFormat: '12h' | '24h'
+  meetingTime: string | null
   addCity: (city: string) => void
   removeCity: (city: string) => void
   setTimeFormat: (format: '12h' | '24h') => void
+  setMeetingTime: (time: string | null) => void
+  setCities: (cities: string[]) => void
 }
 
 export const useTimezoneStore = create<TimezoneStore>()(
@@ -21,6 +24,7 @@ export const useTimezoneStore = create<TimezoneStore>()(
         'America/New_York',
       ],
       timeFormat: '12h',
+      meetingTime: null,
       addCity: (city) =>
         set((state) => ({
           cities: state.cities.includes(city)
@@ -32,9 +36,15 @@ export const useTimezoneStore = create<TimezoneStore>()(
           cities: state.cities.filter((c) => c !== city),
         })),
       setTimeFormat: (format) => set({ timeFormat: format }),
+      setMeetingTime: (time) => set({ meetingTime: time }),
+      setCities: (cities) => set({ cities }),
     }),
     {
       name: 'timezone-viewer-storage',
+      partialize: (state) => ({
+        cities: state.cities,
+        timeFormat: state.timeFormat,
+      }),
     }
   )
 )
