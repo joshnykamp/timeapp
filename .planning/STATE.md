@@ -31,15 +31,10 @@ Planning next milestone (v1.1)
 
 ## Current Position
 
-Phase: 03
-Plan: Not started
-
-**Progress:**
-
-[██████████] 100%
-[██████████] 100% (2/2 plans complete)
-
-```
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-04-09 — Milestone v1.1 started
 
 ---
 

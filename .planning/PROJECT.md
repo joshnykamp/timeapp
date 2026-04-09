@@ -26,7 +26,7 @@ Instantly see what time a proposed meeting would be for everyone on the team, ma
 
 ### Active
 
-(None — define for v1.1)
+(To be defined in REQUIREMENTS.md for v1.1)
 
 ### Out of Scope
 
@@ -48,6 +48,17 @@ Instantly see what time a proposed meeting would be for everyone on the team, ma
 
 **Primary use case:**
 When scheduling meetings, user needs to quickly input a potential time (e.g., "3pm my time") and see what time that would be for everyone else, to avoid scheduling meetings at 2am for someone.
+
+## Current Milestone: v1.1 Design Refresh + Dark Mode
+
+**Goal:** Modernize the app with a minimal monochrome design system and automatic dark mode support.
+
+**Target features:**
+- System preference-based dark mode (auto-detects OS setting)
+- Minimal monochrome color palette (black/white/grays with subtle accents)
+- Modern typography and text hierarchy
+- Refined spacing, layout, and component density
+- Updated component styling (buttons, inputs, cards, clocks)
 
 ## Current State
 
@@ -95,4 +106,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-09 after v1.0 milestone completion*
+*Last updated: 2026-04-09 — v1.1 milestone started*
