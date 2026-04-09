@@ -47,7 +47,24 @@
 
 | Requirement | Phase | Plan | Status |
 |-------------|-------|------|--------|
-| *(To be populated by roadmapper)* | | | |
+| THEME-01 | Phase 4 | TBD | Pending |
+| THEME-02 | Phase 5 | TBD | Pending |
+| THEME-03 | Phase 4 | TBD | Pending |
+| THEME-04 | Phase 6 | TBD | Pending |
+| COLOR-01 | Phase 5 | TBD | Pending |
+| COLOR-02 | Phase 6 | TBD | Pending |
+| COLOR-03 | Phase 5 | TBD | Pending |
+| COLOR-04 | Phase 5 | TBD | Pending |
+| TYPO-01 | Phase 6 | TBD | Pending |
+| TYPO-02 | Phase 6 | TBD | Pending |
+| TYPO-03 | Phase 6 | TBD | Pending |
+| COMP-01 | Phase 5 | TBD | Pending |
+| COMP-02 | Phase 5 | TBD | Pending |
+| COMP-03 | Phase 5 | TBD | Pending |
+| COMP-04 | Phase 5 | TBD | Pending |
+
+**Coverage:** 14/14 requirements mapped (100%)
 
 ---
 *Requirements approved: 2026-04-09*
+*Traceability updated: 2026-04-09*

@@ -1,21 +1,21 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-status: completed
-last_updated: "2026-04-09T15:27:02.513Z"
+milestone: v1.1
+milestone_name: Design Refresh + Dark Mode
+status: active
+last_updated: "2026-04-09T00:00:00.000Z"
 progress:
   total_phases: 3
-  completed_phases: 3
-  total_plans: 7
-  completed_plans: 7
-  percent: 100
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Team Timezone Viewer
 
 **Last updated:** 2026-04-09
-**Status:** v1.0 MVP shipped
+**Status:** v1.1 active - roadmap created
 
 ---
 
@@ -25,16 +25,18 @@ progress:
 Instantly see what time a proposed meeting would be for everyone on the team, making it trivial to find times that work across timezones.
 
 **Current Focus:**
-Planning next milestone (v1.1)
+v1.1 Design Refresh + Dark Mode - Modernize with minimal monochrome design and automatic dark mode support
 
 ---
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 4 - Dark Mode Infrastructure (pending)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-04-09 — Milestone v1.1 started
+Status: Roadmap complete, ready for planning
+Last activity: 2026-04-09 — v1.1 roadmap created
+
+Progress: [░░░░░░░░░░░░░░░░░░░░] 0%
 
 ---
 
@@ -42,15 +44,15 @@ Last activity: 2026-04-09 — Milestone v1.1 started
 
 **Phases:**
 
-- Completed: 1
+- Completed: 0
 - Total: 3
-- Success rate: 100%
+- Success rate: N/A
 
 **Plans:**
 
-- Completed: 2
-- Total: 2
-- Success rate: 100%
+- Completed: 0
+- Total: 0
+- Success rate: N/A
 
 **Nodes:**
 
@@ -61,9 +63,9 @@ Last activity: 2026-04-09 — Milestone v1.1 started
 
 **Velocity:**
 
-- Average time per phase: 497s (~8.3 minutes)
-- Average time per plan: 249s (~4.1 minutes)
-- Project started: 2026-04-08
+- Average time per phase: TBD
+- Average time per plan: TBD
+- Milestone started: 2026-04-09
 
 ---
 
@@ -73,20 +75,10 @@ Last activity: 2026-04-09 — Milestone v1.1 started
 
 | Decision | Rationale | Phase | Date |
 |----------|-----------|-------|------|
-| Time input in user's timezone only | User always thinks in Dublin time when scheduling | - | 2026-04-08 |
-| No date display on main view | User selected minimal display, though date matters when crossing day boundaries | - | 2026-04-08 |
-| Web-only for v1 | Browser sufficient for always-visible use case | - | 2026-04-08 |
-| User connected Vercel manually via dashboard | CLI authentication skipped | 01-02 | 2026-04-08 |
-| Production URL: https://timeapp-vert.vercel.app/ | Vercel auto-assigned domain | 01-02 | 2026-04-08 |
-
-**Execution Metrics:**
-
-| Phase | Plan | Duration | Tasks | Files |
-|-------|------|----------|-------|-------|
-| 01 | 01 | 317s | 2 | 3 |
-| 01 | 02 | 180s | 2 | 1 |
-| Phase 02 P01 | 176 | 2 tasks | 8 files |
-| Phase 02 P02 | 131 | 2 tasks | 6 files |
+| Class-based dark mode with next-themes | Standard React pattern, solves FOUC problem, works with existing Tailwind tokens | - | 2026-04-09 |
+| Extend Zustand store for theme state | Maintains consistency with existing state management, leverages persistence middleware | - | 2026-04-09 |
+| Three-phase structure (Infrastructure → Styling → Polish) | Foundation must exist before component refactoring, FOUC prevention requires finalized localStorage structure | - | 2026-04-09 |
+| Only two components need refactoring | Clock.tsx and App.tsx have hardcoded colors, all UI components already use semantic tokens | - | 2026-04-09 |
 
 ### Open Todos
 
@@ -98,22 +90,20 @@ None yet.
 
 ### Research Notes
 
-Research completed 2026-04-08 with HIGH confidence:
+Research completed 2026-04-09 with HIGH confidence:
 
-- Recommended stack: React 19.2.4, Vite 8.0.7, Luxon 3.7.2, Tailwind CSS 4.2.2
-- Critical: Use IANA timezone IDs exclusively, never offsets or abbreviations
-- 8 critical timezone pitfalls identified with prevention strategies
-- Two-phase approach recommended: Foundation (Core Display) → Enhancement (Conversion)
+- Recommended stack: next-themes 0.4.6 for theme detection and FOUC prevention
+- Dark mode infrastructure 90% complete: oklch() tokens, shadcn/ui semantic tokens, Tailwind .dark variant already in codebase
+- Only missing: system preference detection and .dark class application
+- Critical pitfalls: FOUC (solved with inline script), hardcoded color classes (only 2 files affected), multiple state sources (use Zustand)
+- Research flags: All phases use standard patterns, no novel problem-solving required
 
 ### Recent Changes
 
-- 2026-04-08: Project initialized
-- 2026-04-08: Requirements defined (14 v1 requirements)
-- 2026-04-08: Research completed
-- 2026-04-08: Roadmap created (3 phases)
-- 2026-04-08: Phase 01 Plan 01 completed (project scaffolding)
-- 2026-04-08: Phase 01 Plan 02 completed (GitHub and Vercel deployment)
-- 2026-04-08: Phase 01 COMPLETE — Production live at https://timeapp-vert.vercel.app/
+- 2026-04-09: v1.1 milestone started
+- 2026-04-09: Requirements defined (14 v1.1 requirements across THEME, COLOR, TYPO, COMP categories)
+- 2026-04-09: Research completed with HIGH confidence
+- 2026-04-09: Roadmap created (phases 4-6)
 
 ---
 
@@ -121,35 +111,35 @@ Research completed 2026-04-08 with HIGH confidence:
 
 **For next session:**
 
-You are resuming work on Team Timezone Viewer, a browser-based timezone coordination tool for distributed teams.
+You are resuming work on Team Timezone Viewer v1.1, adding dark mode and design refresh to the shipped v1.0 MVP.
 
-**v1.0 MVP Complete:**
+**v1.0 Shipped:**
 
-- ✅ 3 phases delivered (Project Setup, Core Display, Meeting Conversion)
-- ✅ 7 plans executed with 100% success rate
-- ✅ All 14 v1 requirements validated
-- ✅ Production deployment: https://timeapp-vert.vercel.app/
-- ✅ Milestone archived to .planning/milestones/v1.0-*
+- ✅ 3 phases delivered (Setup, Core Display, Meeting Conversion)
+- ✅ Real-time timezone coordination with city groups and URL sharing
+- ✅ Production: https://timeapp-vert.vercel.app/
 
-**What was shipped:**
+**v1.1 Goal:**
 
-- Real-time timezone display with 12h/24h toggle
-- City add/remove with searchable picker
-- Meeting planner with flexible time input and timeline slider
-- Day/night clock tinting
-- City group management for different teams
-- URL sharing for collaborative time coordination
+Modernize app with minimal monochrome design system and automatic dark mode support.
+
+**v1.1 Roadmap:**
+
+- Phase 4: Dark Mode Infrastructure (THEME-01, THEME-03) — Install next-themes, extend Zustand store, verify system preference detection
+- Phase 5: Component Styling & Theme Toggle (THEME-02, COLOR-01/03/04, COMP-01/02/03/04) — Refactor Clock.tsx and App.tsx, add ThemeToggle component, verify all components adapt
+- Phase 6: Polish & FOUC Prevention (THEME-04, COLOR-02, TYPO-01/02/03) — Add inline script to index.html, verify WCAG AA contrast, refine typography hierarchy
 
 **Next action:**
 
-Run `/gsd-new-milestone` to define v1.1 requirements and roadmap.
+Run `/gsd-plan-phase 4` to create execution plans for Dark Mode Infrastructure phase.
 
-**Known tech debt:**
+**Known constraints:**
 
-- Missing VERIFICATION.md files for all phases (documented in audit)
-- Consider: dark mode, keyboard shortcuts, mobile app refinement
+- Must preserve existing timezone logic (DST transitions, date boundaries) during component refactoring
+- FOUC prevention requires inline script in index.html before React hydrates
+- Only Clock.tsx and App.tsx need color refactoring (all UI components already use semantic tokens)
 
 ---
 
-*State initialized: 2026-04-08*
-*Milestone v1.0 completed: 2026-04-09*
+*State initialized: 2026-04-09*
+*v1.1 milestone started: 2026-04-09*
