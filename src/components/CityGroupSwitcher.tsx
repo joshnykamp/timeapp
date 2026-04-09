@@ -23,6 +23,7 @@ export function CityGroupSwitcher() {
       <Select
         value={activeGroup}
         onValueChange={(value) => {
+          if (!value) return
           if (value === 'manage') {
             setManagerOpen(true)
           } else {
@@ -31,7 +32,9 @@ export function CityGroupSwitcher() {
         }}
       >
         <SelectTrigger className="w-[160px] bg-white/20 text-white border-white/30 hover:bg-white/30">
-          <SelectValue placeholder={activeGroupName} />
+          <SelectValue>
+            {activeGroupName}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="default">Default</SelectItem>
