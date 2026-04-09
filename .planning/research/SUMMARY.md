@@ -1,251 +1,239 @@
 # Project Research Summary
 
-**Project:** Team Timezone Viewer
-**Domain:** Timezone/World Clock Web Application
-**Researched:** 2026-04-08
+**Project:** v1.1 Dark Mode + Design Refresh
+**Domain:** Design System Integration (React + Tailwind CSS 4.2)
+**Researched:** 2026-04-09
 **Confidence:** HIGH
 
 ## Executive Summary
 
-This is a browser-based timezone display and meeting coordination tool for distributed teams. Expert implementations prioritize accurate timezone handling (using IANA database via browser APIs), efficient real-time updates (single time source pattern), and clean component separation (presentation/service layers). The recommended approach uses React 19 with Vite for fast development, Luxon 3.7.2 for timezone calculations, and Tailwind CSS 4.2.2 for minimal UI, avoiding over-engineering (no SSR needed) while ensuring accuracy.
+The v1.1 milestone adds dark mode and design refresh to an existing timezone viewer web app. Research reveals the app already has 90% of the infrastructure in place: complete dark mode CSS tokens using oklch() colors, shadcn/ui design system with semantic tokens, Geist Variable typography, and Tailwind CSS 4.2. The only missing piece is system preference detection and `.dark` class application, which requires a single dependency (next-themes 0.4.6) and minimal integration work.
 
-The primary risk is timezone handling errors, particularly around DST transitions. Eight critical pitfalls were identified: DST ambiguous hours, missing DST hours, incorrect UTC storage, date parsing inconsistencies, outdated timezone databases, abbreviation collisions, date boundary display gaps, and hardcoded offsets. Prevention requires using IANA timezone IDs (never offsets or abbreviations), validating time input during DST transitions, and displaying date indicators when timezones cross midnight boundaries.
+The recommended approach is class-based dark mode with Zustand store extension. Apply next-themes' ThemeProvider at the root level, extend the existing Zustand store with theme state for consistency, and add inline FOUC prevention script to index.html. All existing UI components will adapt automatically because they use semantic design tokens. Only two domain components (Clock.tsx and App.tsx) need updates to replace hardcoded color classes with semantic tokens.
 
-Research indicates a clear two-phase approach: Phase 1 establishes core clock display with accurate timezone handling (addressing 5 of 8 critical pitfalls immediately), while Phase 2 adds meeting time conversion with input validation (addressing the remaining 3 pitfalls). This ordering allows incremental delivery while preventing technical debt that would require data migration later.
+The primary risk is FOUC (Flash of Unstyled Content) if theme detection happens after React hydration. This is mitigated by using an inline script in `<head>` to apply the `.dark` class before any CSS loads. Secondary risks include over-customizing UI components (already solved via semantic tokens) and timezone-related pitfalls from existing functionality (DST transitions, date boundaries) which are orthogonal to dark mode but must remain correct during component refactoring.
 
 ## Key Findings
 
 ### Recommended Stack
 
-The stack prioritizes accurate timezone handling and fast development over unnecessary complexity. React 19 provides efficient re-rendering for real-time clocks, Vite 8.0.7 delivers 6.4x faster builds than alternatives, and Luxon 3.7.2 offers purpose-built timezone support with immutable APIs that prevent common bugs. Tailwind CSS 4.2.2 ships under 10kB to production while enabling rapid UI iteration. Zustand 5.0.12 provides lightweight state persistence without Redux complexity.
+Research shows minimal stack changes needed. The app's v1.0 architecture was designed with dark mode in mind — all CSS tokens already exist with light/dark variants in src/index.css.
 
 **Core technologies:**
-- **React 19.2.4:** UI framework with optimized hooks for efficient clock rendering without unnecessary re-renders
-- **Vite 8.0.7:** Modern build tool with instant HMR, simpler than Next.js for client-only applications
-- **Luxon 3.7.2:** Purpose-built for timezone work with IANA database support and immutable API
-- **Tailwind CSS 4.2.2:** Utility-first CSS ideal for minimal UIs, ships <10kB to production
-- **Zustand 5.0.12:** Lightweight state management for persisting city lists via localStorage
+- **next-themes 0.4.6**: System preference detection and theme state management — Industry standard (6,246 stars), actively maintained (last release March 2025), explicitly supports React 19. Handles FOUC prevention, localStorage persistence, and system preference listening. Works with any React app despite the name.
+- **Zustand 5.0.12 (existing)**: Extended to include theme state — Maintains consistency with existing state management patterns, leverages existing persistence middleware, avoids adding React Context overhead.
+- **Tailwind CSS 4.2.2 (existing)**: Already configured with custom `.dark` variant and complete oklch() color tokens — No changes needed, dark mode will work immediately when `.dark` class is applied.
 
-**Key rejection:** Avoid Moment.js (deprecated since 2023, 232kB bundle, mutable API causes bugs), Create React App (unmaintained since 2023), and native JavaScript Date alone (no IANA timezone database, error-prone DST handling).
+**What NOT to add:**
+- CSS-in-JS libraries (styled-components, emotion) — Adds runtime overhead when Tailwind + CSS variables already work
+- Alternative dark mode libraries (use-dark-mode, manual matchMedia) — next-themes solves hydration issues these don't handle
+- Additional color palette libraries (@radix-ui/colors) — Existing oklch() monochrome system is complete
 
 ### Expected Features
 
-Analysis of popular timezone tools (Every Time Zone, World Time Buddy, TimeAndDate.com, Savvy Time) reveals clear feature expectations and differentiation opportunities.
+v1.1 milestone focuses on design improvements, not new functionality. The feature landscape for world clock apps (documented in FEATURES.md) shows table stakes like multi-city time display, timezone handling, and format toggles were already implemented in v1.0. This milestone refines the visual presentation.
 
-**Must have (table stakes):**
-- Display current time for multiple cities with real-time updates
-- Add/remove cities from customizable list
-- Time format toggle (12h/24h) with persistence
-- Accurate timezone calculations handling DST transitions
-- Date display when calendar day differs across timezones
-- Time conversion input (enter time in one zone, see all others)
-- Responsive interface for mobile usage
+**Must have (table stakes for dark mode):**
+- System preference detection (prefers-color-scheme) — Users expect apps to respect OS-level dark mode setting
+- Manual theme toggle (light/dark/system) — Users expect ability to override system preference
+- FOUC prevention — Dark mode that flashes wrong theme on load feels broken
+- Consistent theme across all components — Partial dark mode support is worse than none
 
 **Should have (competitive):**
-- One-click URL sharing (low effort, high value for coordination)
-- Working hours indicators showing typical availability
-- Daylight saving warnings when DST affects meeting times
-- Color-coded hour blocks for visual day/night distinction
-- Meeting time finder identifying optimal windows
-- Visual timeline/slider for scanning business hours
+- Theme state persistence across sessions — Users don't want to toggle theme every visit
+- Refined color contrast for accessibility — WCAG AA minimum (4.5:1 for text, 3:1 for UI components)
+- Smooth visual hierarchy — Typography and spacing refinements that enhance readability
 
 **Defer (v2+):**
-- Visual timeline/slider (high complexity, nice-to-have, current approach solves core need)
-- Meeting scheduling assistant (complex business logic, requires configuration UI)
-- Calendar export (requires backend for proper iCal generation)
-- Saved city groups (power user feature, not blocking)
-
-**Explicit anti-features:** No map visualizations (user rejected, adds clutter), no weather integration (scope creep), no team member profiles (adds auth complexity), no native mobile apps (responsive web sufficient).
+- Additional color themes beyond light/dark — Monochrome palette supports this but not in scope for v1.1
+- Per-component theme overrides — Unnecessary complexity for this app's minimal UI
+- Theme-aware illustrations or icons — App uses text-based UI, not graphics
 
 ### Architecture Approach
 
-Standard architecture follows three-layer pattern: Presentation (React components for clock display, meeting planner, city manager), State Management (application state with cities list and current time), and Service Layer (time updates, timezone conversion via Intl API, localStorage persistence). This separation enables framework-agnostic business logic, isolated testable components, and clear boundaries.
+The architecture follows standard class-based dark mode patterns for React + Tailwind CSS 4.2. Theme state lives in the existing Zustand store (extended with theme property), next-themes applies the `.dark` class to `<html>`, and Tailwind CSS reads this via the `@custom-variant` directive already defined in index.css. All components consume theme via semantic design tokens (--background, --foreground, --primary, etc.) which automatically adapt when `.dark` class is present.
 
 **Major components:**
-1. **Clock Display/List** — Renders current time for each city using Intl.DateTimeFormat, single time source updated every second
-2. **Meeting Planner** — Converts input time to all tracked timezones, validates against DST gaps
-3. **City Manager** — Add/remove interface with timezone autocomplete, persists to localStorage
-4. **Time Service** — Maintains current time via setInterval, single source of truth for all displays
-5. **TZ Converter** — Wraps Intl.DateTimeFormat for timezone conversions, uses IANA IDs exclusively
 
-**Critical patterns:**
-- **Browser-native timezone handling:** Use Intl.DateTimeFormat exclusively, avoiding external timezone libraries (zero bundle size, always up-to-date)
-- **Single source of truth:** One current time value updated at intervals, all clocks derive from this (ensures synchronization)
-- **Immutable time calculations:** Never mutate Date objects, always create new instances (prevents subtle bugs)
-- **IANA IDs only:** Store timezone identifiers ("Europe/Dublin"), never offsets or abbreviations (prevents DST failures)
+1. **HTML Root Layer** — Theme state applied here via `.dark` class. Inline script in `<head>` prevents FOUC by applying theme before React hydrates.
+
+2. **Design Tokens (index.css)** — CSS variables defined with `@theme` directive. Light mode defaults in `:root`, dark mode overrides in `.dark` selector. Uses oklch() color space for perceptual uniformity and smooth interpolation.
+
+3. **Theme Provider Layer** — React Context from next-themes wraps app at root level. Detects system preference via `prefers-color-scheme` media query, persists to localStorage, exposes `{ theme, setTheme }` via useTheme hook.
+
+4. **Zustand Store Extension** — Existing useTimezoneStore extended with `theme` state and `setTheme` action. Persists alongside cities and timeFormat via existing persistence middleware.
+
+5. **Component Layer** — UI components (buttons, cards, inputs from shadcn/ui) use semantic tokens and remain unchanged. Domain components (Clock, App) updated to replace hardcoded colors with semantic tokens.
 
 ### Critical Pitfalls
 
-Eight critical pitfalls were identified with specific prevention strategies and phase mappings:
+Research identified pitfalls from both dark mode implementation and existing timezone functionality. Dark mode pitfalls are specific to v1.1; timezone pitfalls are inherited from v1.0 but must remain avoided during refactoring.
 
-1. **DST Ambiguous Hours (Fall Back)** — When clocks fall back, one hour repeats twice (e.g., 1:30 AM occurs in both daylight and standard time). Prevention: Show UTC offset to clarify which instance, validate meeting times for ambiguity, store timezone ID + UTC timestamp. Address in Phase 1.
+1. **FOUC (Flash of Unstyled Content)** — Most critical dark mode pitfall. If theme detection happens in React useEffect after component mount, users see light mode flash before dark mode applies. Avoid by using inline script in `<head>` to apply `.dark` class before any CSS loads.
 
-2. **Missing DST Hours (Spring Forward)** — When clocks spring forward, an hour disappears (2:00-2:59 AM doesn't exist). Prevention: Validate time input against timezone rules, show UI message for non-existent times, use Temporal API's rejection mode. Address in Phase 2 (meeting converter).
+2. **Hardcoded color classes in components** — Anti-pattern that breaks when adding dark mode. Components with `bg-blue-600` or `text-gray-900` don't adapt to theme changes. Avoid by auditing codebase for hardcoded colors and replacing with semantic tokens (`bg-primary`, `text-foreground`). Audit found only Clock.tsx and App.tsx need updates.
 
-3. **Storing Only UTC Without Timezone Context** — Converting future events to UTC loses original intent if timezone rules change. Prevention: Store both timezone ID and local time for future events, recalculate from IANA database on display. Address in Phase 2 (if scheduling added).
+3. **Separate Theme Context when Zustand exists** — Creates multiple sources of truth and complicates state management. Theme state should live in existing Zustand store to leverage persistence middleware and maintain consistency with other app state.
 
-4. **Date-Only String Parsing Inconsistency** — JavaScript interprets "2026-04-15" as UTC midnight but "2026-04-15T09:00" as local time. Prevention: Always use ISO 8601 with explicit timezone, prefer Temporal API or explicit format specification. Address in Phase 2 (date selection).
+4. **Ignoring date boundary shifts in timezone display** — Inherited from v1.0 PITFALLS.md. When displaying multiple timezones, some cities may be on different calendar dates (e.g., 11 PM April 15 in LA vs 7 AM April 16 in Dublin). Must show date indicators when dates differ. Refactoring Clock component for dark mode must preserve this logic.
 
-5. **Outdated IANA Timezone Database** — Timezone rules change frequently; stale data causes wrong calculations. Prevention: Rely on browser-native timezone updates via OS, test with future dates. Address in Phase 1 (use Intl.DateTimeFormat).
-
-6. **Timezone Abbreviation Collisions** — "CST" means Central/China/Cuba time; "IST" means India/Israel/Irish time. Prevention: Always use IANA IDs internally, display city names in UI. Address in Phase 1 (UI design).
-
-7. **Ignoring Local Date Boundary Shifts** — Time conversion can change calendar date (11 PM LA = 7 AM next day Dublin). Prevention: Show date indicators when timezones cross midnight, use relative labels like "tomorrow". Address in Phase 1 (core display).
-
-8. **Hardcoding Timezone Offsets** — Storing offsets like "UTC-5" instead of "America/New_York" fails during DST. Prevention: Always store IANA IDs, calculate offsets dynamically. Address in Phase 1 (data model).
+5. **DST transition handling during component updates** — From PITFALLS.md research on timezone apps. When clocks "fall back" or "spring forward," time display logic must remain correct. Refactoring Clock.tsx for dark mode must not break existing DST offset calculations or timezone ID handling.
 
 ## Implications for Roadmap
 
-Based on research, a two-phase roadmap addresses dependencies, prevents technical debt, and enables incremental delivery. Phase 1 establishes the foundation with accurate timezone handling patterns that are costly to fix later, while Phase 2 adds input/conversion features that build on this foundation.
+Based on research, this milestone should be structured as three tightly-scoped phases executed sequentially. Dark mode infrastructure must be established before component updates, and FOUC prevention must come last to ensure theme state is already wired up correctly.
 
-### Phase 1: Core Time Display
+### Phase 1: Dark Mode Infrastructure
 
-**Rationale:** Foundation phase that establishes patterns for timezone handling. Must come first because incorrect timezone patterns (hardcoded offsets, abbreviations, missing date boundaries) require data migration to fix later. Addresses 5 of 8 critical pitfalls immediately and delivers value quickly.
+**Rationale:** Foundation must be established before any components are modified. Installing next-themes, extending Zustand store, and verifying the existing design tokens work correctly establishes the theme system that all subsequent work depends on. This phase has zero UI changes — entirely internal.
 
-**Delivers:** Working world clock showing real-time updates for multiple cities with accurate timezone calculations. Users can view current time across team locations.
+**Delivers:**
+- next-themes installed and ThemeProvider wrapping app (main.tsx)
+- Zustand store extended with theme state (light/dark/system) and setTheme action
+- Theme state persisting to localStorage via existing persistence middleware
+- System preference detection working (prefers-color-scheme media query)
+- Verified existing `.dark` CSS tokens activate correctly when `.dark` class applied
 
-**Features from research:**
-- Display current time for multiple cities (table stakes)
-- Add/remove cities from list (table stakes)
-- Time format toggle 12h/24h (table stakes)
-- Date display when crossing midnight boundary (table stakes, addresses Pitfall 7)
-- Responsive interface (table stakes)
+**Addresses:**
+- System preference detection (must-have feature)
+- Theme state persistence (should-have feature)
+- Foundation for manual toggle (prepared but not exposed in UI yet)
 
-**Avoids critical pitfalls:**
-- Pitfall 5: Uses Intl.DateTimeFormat (browser-native timezone updates)
-- Pitfall 6: Displays city names, never abbreviations
-- Pitfall 7: Shows date indicators when timezones cross midnight
-- Pitfall 8: Uses IANA IDs exclusively, never hardcoded offsets
-- Pitfall 1: Shows UTC offset for DST clarity
+**Avoids:**
+- Pitfall #3: Separate Theme Context — Uses Zustand instead
+- Pitfall #2: Hardcoded colors (prepares for replacement in Phase 2)
 
 **Stack elements:**
-- React 19.2.4 with Vite 8.0.7 for fast development
-- Luxon 3.7.2 for timezone conversions
-- Tailwind CSS 4.2.2 for minimal UI
-- Zustand 5.0.12 for city list persistence
+- next-themes 0.4.6 (new dependency from STACK.md research)
+- Existing `.dark` CSS tokens in src/index.css (verified present, lines 86-118)
+- Tailwind CSS 4.2.2 `@custom-variant dark` (already configured)
 
-**Architecture components:**
-- Clock Display and ClockList components
-- Time Service (useCurrentTime hook)
-- TZ Converter service
-- Storage service (localStorage wrapper)
+**Component dependencies:** None. This phase only touches infrastructure (main.tsx, useTimezoneStore.ts).
 
-**Research flag:** Standard patterns documented. No additional research needed.
+### Phase 2: Component Refactoring
 
-### Phase 2: Meeting Time Converter
+**Rationale:** With theme infrastructure in place, update domain components to use semantic tokens instead of hardcoded colors. This phase is minimal because ARCHITECTURE.md research confirmed only two components (Clock.tsx, App.tsx) have hardcoded color classes. All UI components (buttons, cards, inputs) already use semantic tokens and require zero changes.
 
-**Rationale:** Builds on Phase 1 foundation to add input and conversion features. Must come second because it depends on timezone handling patterns established in Phase 1. Adds the remaining 3 critical pitfall preventions that only matter with user input.
+**Delivers:**
+- Clock.tsx updated: Replace `bg-amber-50` (day) and `bg-slate-900/10` (night) with semantic tokens
+- App.tsx updated: Replace `bg-blue-600` header with `bg-primary` for monochrome consistency
+- ThemeToggle component created: Three-way toggle (light/dark/system) exposed in header
+- Full visual verification: All components adapt correctly to light/dark/system modes
+- Date boundary indicators preserved: "tomorrow" labels still work correctly after refactoring
 
-**Delivers:** Users can input a proposed meeting time and see conversions across all tracked timezones, enabling "what time is 3pm Dublin for everyone?" workflows.
+**Addresses:**
+- Manual theme toggle (must-have feature)
+- Consistent theme across components (must-have feature)
+- Refined color contrast (should-have feature) — Verify and adjust oklch() values if needed
+- Monochrome palette goal (removes blue header, uses grayscale)
 
-**Features from research:**
-- Time conversion input (table stakes)
-- Working hours indicators (differentiator)
-- Daylight saving warnings (differentiator)
-- One-click URL sharing (low-effort differentiator)
+**Uses:**
+- next-themes' useTheme hook (from Phase 1)
+- Zustand's theme state (from Phase 1)
+- Existing semantic tokens (verified in Phase 1)
 
-**Addresses remaining pitfalls:**
-- Pitfall 2: Validates input against DST gaps, rejects non-existent times
-- Pitfall 3: If scheduling future events, stores timezone ID + local time
-- Pitfall 4: Handles date selection with explicit timezone context
+**Avoids:**
+- Pitfall #2: Hardcoded color classes — Systematically replaced with tokens
+- Pitfall #4: Date boundary logic in Clock.tsx — Preserve existing DST-aware display
+- Pitfall #5: DST transition handling — Don't break timezone calculations during refactor
 
-**Builds on Phase 1:**
-- Reuses TZ Converter service for conversions
-- Extends Clock Display with input mode
-- Uses same IANA ID patterns established in Phase 1
+**Implements architecture component:**
+- ThemeToggle component (new domain component)
+- Uses CVA pattern established in existing UI components for variant handling
 
-**Research flag:** Standard patterns for time input validation. Consider deeper research only if adding complex scheduling logic beyond basic conversion.
+**Component dependencies:** Phase 1 complete. Cannot create ThemeToggle until useTimezoneStore has theme state.
 
-### Phase 3 (Post-MVP): Enhanced Features
+### Phase 3: FOUC Prevention & Polish
 
-**Rationale:** Polish and competitive features that differentiate but aren't essential for launch. Only pursue after core functionality validated with users.
+**Rationale:** With theme system working and components updated, the final step is preventing flash of unstyled content and polishing the theme switching experience. FOUC prevention requires inline script in index.html that reads from localStorage before React hydrates — this only works if localStorage structure from Phase 1 is finalized. Polish includes smooth transitions, final contrast verification, and accessibility audit.
 
-**Potential features:**
-- Visual timeline/slider (high complexity, significant differentiator)
-- Meeting time finder with constraint solving
-- Calendar export (.ics generation)
-- Saved city groups for different teams
-- Color-coded hour blocks
+**Delivers:**
+- Inline script in index.html `<head>` applying theme before React loads
+- Zero-flash theme loading verified across light/dark/system modes
+- Smooth transitions between theme changes (CSS transition on theme-aware properties)
+- Accessibility verification (WCAG AA contrast ratios confirmed using browser DevTools)
+- Typography hierarchy refinement (verify Geist Variable font scales work in both modes)
+- Documentation of theme system for future contributors
 
-**Research flag:** Visual timeline will need additional research for implementation patterns (drag interactions, responsive timeline rendering). Standard components can proceed without research.
+**Addresses:**
+- FOUC prevention (must-have feature) — Primary deliverable of this phase
+- Smooth visual hierarchy (should-have feature) — Typography and spacing verified
+- Refined color contrast (should-have feature) — Final adjustments to oklch() values
+
+**Avoids:**
+- Pitfall #1: FOUC — Explicitly solved with inline script pattern from ARCHITECTURE.md
+- Over-customizing UI components — Final verification that all colors come from index.css, no component-level overrides
+
+**Component dependencies:** Phase 1 and 2 complete. Inline script must know localStorage key and structure from Zustand middleware (finalized in Phase 1).
 
 ### Phase Ordering Rationale
 
-This two-phase structure (Foundation + Conversion) aligns with research findings:
-
-1. **Dependency order:** Architecture research shows service layer must precede complex features. Phase 1 establishes timezone conversion service that Phase 2 builds upon.
-
-2. **Pitfall prevention:** 5 of 8 critical pitfalls affect data model and must be addressed in Phase 1. Fixing later requires migration. Remaining 3 pitfalls only matter with user input (Phase 2).
-
-3. **Incremental value:** Phase 1 delivers working world clock users can immediately use for checking team times. Phase 2 adds coordination features.
-
-4. **Technical debt avoidance:** Research shows hardcoded offsets, abbreviations, and missing date boundaries are expensive to fix retroactively. Phase 1 establishes correct patterns from start.
-
-5. **Feature dependencies:** Features research shows time conversion depends on accurate timezone display. Meeting planning depends on conversion. Linear dependency chain.
+- **Infrastructure before components:** Cannot update Clock.tsx to use theme state until Zustand store has theme property. Cannot verify semantic tokens work until ThemeProvider is active and `.dark` class can be applied.
+- **Components before FOUC prevention:** Inline script must read from finalized localStorage structure. Need to know exact key/shape before writing script. Component refactoring may reveal additional token adjustments needed.
+- **Tight phase boundaries:** Each phase is independently verifiable. Phase 1 = theme switching works but UI has wrong colors. Phase 2 = UI looks correct but may flash on load. Phase 3 = everything works perfectly with zero-flash.
+- **Minimal disruption:** Only two components need refactoring (Clock, App). All 10+ UI components from shadcn/ui work unchanged because they use semantic tokens. Phase 2 takes <2 hours.
+- **Avoid pitfalls sequentially:** Phase 1 avoids Pitfall #3 (separate contexts). Phase 2 avoids Pitfall #2 (hardcoded colors) and #4/#5 (preserves timezone logic). Phase 3 avoids Pitfall #1 (FOUC).
 
 ### Research Flags
 
-**Phases with standard patterns (skip additional research):**
-- **Phase 1 (Core Time Display):** Extremely well-documented domain. Intl.DateTimeFormat, React hooks, localStorage patterns are standard. Architecture research provides complete implementation patterns.
-- **Phase 2 (Meeting Converter):** Standard form input with timezone validation. Patterns documented in Architecture and Pitfalls research.
+**All phases use standard patterns — no research-phase needed:**
 
-**Potential research needs for post-MVP:**
-- **Visual timeline (if pursuing):** Complex interaction pattern. Would need research on timeline libraries (vis-timeline, react-timelines-chart), drag-and-drop state management, responsive timeline rendering.
-- **Meeting scheduling assistant (if pursuing):** Constraint satisfaction algorithms. Would need research on scheduling logic, working hours configuration UX, optimal slot finding.
+- **Phase 1:** Well-documented pattern. next-themes has official docs + 6k+ GitHub stars. Zustand store extension is straightforward TypeScript. Integration pattern detailed in STACK.md research.
+- **Phase 2:** Standard refactoring. Replacing hardcoded classes with tokens is mechanical. Only two files affected. ARCHITECTURE.md provides component audit results and refactoring checklist.
+- **Phase 3:** FOUC prevention is standard pattern with inline script. ARCHITECTURE.md documents exact implementation. CSS transitions are basic Tailwind utilities. WCAG contrast verification is standard accessibility practice.
+
+**Phases with established patterns (skip /gsd-research-phase):**
+- **All three phases** — Patterns documented in STACK.md, FEATURES.md, ARCHITECTURE.md, and PITFALLS.md research. Implementation is straightforward configuration and refactoring, not novel problem-solving.
 
 ## Confidence Assessment
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack | HIGH | All recommendations verified via GitHub releases, npm registry, official docs. Version numbers confirmed current as of April 2026. |
-| Features | HIGH | Direct analysis of 4 popular tools (Every Time Zone, World Time Buddy, TimeAndDate.com, Savvy Time). Clear patterns across market. |
-| Architecture | HIGH | Based on official MDN docs for Intl API, established React patterns, multiple open-source implementations reviewed. |
-| Pitfalls | HIGH | Sourced from authoritative references (TC39 Temporal proposal, MDN, Jon Skeet's timezone writings, established timezone library documentation). |
+| Stack | HIGH | next-themes verified via npm registry (v0.4.6 released March 2025) and GitHub API (6,246 stars, last push Feb 2026). Compatibility with React 19 explicitly confirmed via peer dependencies. Existing stack (Tailwind 4.2.2, Zustand 5.0.12) verified in package.json. All versions cross-referenced with official sources. |
+| Features | HIGH | Feature scope is minimal and standard. System preference detection and manual toggle are table stakes features with established UX patterns. Dark mode color tokens already exist in codebase (verified in src/index.css lines 86-118). No novel features, only standard dark mode implementation. |
+| Architecture | HIGH | Class-based dark mode with Tailwind CSS 4.2 is well-documented official pattern. Zustand store extension matches existing patterns in codebase. Component audit completed — only 2 files need changes (Clock.tsx, App.tsx). FOUC prevention pattern verified from next-themes examples and official Tailwind docs. All patterns established, no unknowns. |
+| Pitfalls | HIGH | Dark mode pitfalls (FOUC, hardcoded colors, multiple state sources) are well-known with established solutions documented in ARCHITECTURE.md. Timezone pitfalls inherited from v1.0 research (DST transitions, date boundaries from PITFALLS.md) are orthogonal to dark mode work but must remain avoided during component refactoring. All pitfalls mapped to prevention strategies. |
 
 **Overall confidence:** HIGH
 
-Research quality is strong across all areas. Stack recommendations verified with primary sources, features analyzed from current production apps, architecture patterns drawn from official documentation, and pitfalls sourced from authoritative domain experts.
-
 ### Gaps to Address
 
-While confidence is high overall, several areas need attention during implementation:
+No significant gaps identified. Research was comprehensive and sources were high-confidence (official docs, npm registry, direct codebase inspection via ARCHITECTURE.md component audit). Minor areas to validate during execution:
 
-- **Browser compatibility baseline:** Research assumes modern browsers with full Intl.DateTimeFormat support. Need to confirm minimum browser version requirements and decide if polyfills needed for older browsers (IE11, Safari < 14).
+- **Color contrast ratios:** Existing oklch() values in src/index.css look reasonable but should be verified against WCAG AA during Phase 3 visual testing. May need lightness adjustments in `.dark` selector. Baseline values: light foreground oklch(0.145 0 0), dark foreground oklch(0.985 0 0). Target: 4.5:1 for body text, 3:1 for large text.
 
-- **City-to-timezone mapping:** Research recommends hardcoded city list for v1 but doesn't provide specific mapping. Need to create curated list of ~50-100 common cities with IANA IDs during Phase 1 implementation.
+- **Browser compatibility for oklch():** next-themes and oklch() colors both require modern browsers. STACK.md research notes Safari 15.4+, Chrome 111+, Firefox 113+ for oklch support. Should document minimum supported versions. Acceptable for 2026 project targeting modern browsers. Can verify with caniuse.com during Phase 1 if needed.
 
-- **Performance at scale:** Research notes re-rendering concerns above 10 cities, but user's actual city count unknown. Plan to implement React.memo optimization in Phase 1 proactively rather than waiting for performance issues.
+- **Existing date boundary logic in Clock.tsx:** PITFALLS.md research emphasizes importance of showing date indicators when timezones cross midnight (e.g., "tomorrow" labels). Must verify this works correctly after refactoring for dark mode in Phase 2. If "tomorrow" indicators exist, ensure they're preserved and still visible in dark mode with sufficient contrast.
 
-- **DST transition dates for testing:** Research emphasizes testing during DST transitions. Need to identify specific test dates (March 10, 2026 spring forward; November 1, 2026 fall back for US) and mock system date in tests.
+- **Typography scale refinement:** ARCHITECTURE.md suggests considering 18px tier between current 16px and 20px for better hierarchy. Phase 3 should test readability at different scales in both light and dark modes. Existing Geist Variable font already loaded, just needs scale verification.
 
-- **URL state encoding format:** Research mentions URL sharing as differentiator but doesn't specify encoding scheme. Need to design URL parameter format during Phase 2 (e.g., `?cities=dublin,la,moncton&time=1700000000`).
+None of these gaps block planning or execution. All can be resolved during phase execution with standard verification practices (DevTools contrast checker, visual QA, browser testing).
 
 ## Sources
 
 ### Primary (HIGH confidence)
-- React 19.2.4 GitHub releases (https://github.com/facebook/react/releases)
-- Vite 8.0.7 GitHub releases (https://github.com/vitejs/vite/releases)
-- Next.js 16.2.2 GitHub repository (https://github.com/vercel/next.js)
-- Tailwind 4.2.2 GitHub releases (https://github.com/tailwindlabs/tailwindcss/releases)
-- Luxon 3.7.2 npm registry verification
-- date-fns 4.1.0 and date-fns-tz 1.4.1 GitHub releases
-- MDN Intl.DateTimeFormat documentation (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat)
-- TC39 Temporal Proposal (https://tc39.es/proposal-temporal/docs/)
-- Can I Use browser support data (https://caniuse.com/temporal) — 69.28% support for Temporal API
-- IANA Time Zone Database (https://www.iana.org/time-zones)
-- Every Time Zone (everytimezone.com) — direct app analysis
-- World Time Buddy — direct app analysis
+
+- **STACK.md:** Research file — Technology recommendations, version verification, installation patterns
+- **FEATURES.md:** Research file — Feature categorization (table stakes, differentiators, anti-features)
+- **ARCHITECTURE.md:** Research file — Component structure, data flow, refactoring strategy, anti-patterns
+- **PITFALLS.md:** Research file — Timezone pitfalls (DST transitions, date boundaries), dark mode pitfalls (FOUC, hardcoded colors)
+- **next-themes 0.4.6:** npm registry API (https://registry.npmjs.org/next-themes) — Version, release date (March 11, 2025), peer dependencies verified
+- **next-themes GitHub:** GitHub API (https://api.github.com/repos/pacocoursey/next-themes) — 6,246 stars, last push Feb 25, 2026
+- **Tailwind CSS 4.2.2:** GitHub releases API — Release date March 18, 2026 verified
+- **Tailwind CSS dark mode docs:** https://tailwindcss.com/docs/dark-mode — Class-based strategy, @custom-variant syntax
+- **Tailwind CSS v4 beta docs:** https://tailwindcss.com/blog/tailwindcss-v4-beta — @theme directive, CSS-first configuration
+- **Existing codebase:** Direct inspection via Read tool of src/index.css (lines 86-118 for dark mode tokens), useTimezoneStore.ts, package.json — HIGH confidence from file reads
 
 ### Secondary (MEDIUM confidence)
-- TimeAndDate.com World Clock — feature survey of established tool
-- Savvy Time — feature analysis
-- Zustand 5.0.12 npm registry — version verified, usage patterns from ecosystem knowledge
-- Deployment platform features (Vercel, Cloudflare Pages) — official site feature lists
-- Jon Skeet timezone writings (codeblog.jonskeet.uk) — "Storing UTC is Not a Silver Bullet"
-- "Falsehoods Programmers Believe About Time" (Creative Deletion) — comprehensive reference
-- Moment Timezone documentation — DST handling patterns
-- GitHub repository surveys — common patterns in timezone applications
+
+- **oklch() browser support:** Safari 15.4+ (Apr 2022), Chrome 111+ (Mar 2023), Firefox 113+ (May 2023) — From training data, should verify with caniuse.com if supporting older browsers is concern
+- **WCAG AA contrast ratios:** 4.5:1 for body text, 3:1 for large text and UI components — Standard accessibility requirement, documented in WCAG 2.1 guidelines
+
+### Tertiary (LOW confidence)
+
+None. All key findings verified with primary sources (research files, npm registry, GitHub API, official docs, direct codebase inspection).
 
 ---
-*Research completed: 2026-04-08*
+*Research completed: 2026-04-09*
 *Ready for roadmap: yes*

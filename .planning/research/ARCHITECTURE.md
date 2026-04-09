@@ -1,7 +1,7 @@
-# Architecture Research
+# Architecture Research: Dark Mode & Design System Integration
 
-**Domain:** Timezone/World Clock Web Application
-**Researched:** 2026-04-08
+**Domain:** Design System Architecture for React + Tailwind CSS 4.2
+**Researched:** 2026-04-09
 **Confidence:** HIGH
 
 ## Standard Architecture
@@ -9,494 +9,542 @@
 ### System Overview
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     Presentation Layer                       │
-├─────────────────────────────────────────────────────────────┤
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
-│  │ Clock    │  │ Meeting  │  │ City     │  │ Time     │   │
-│  │ Display  │  │ Planner  │  │ Manager  │  │ Input    │   │
-│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘   │
-│       │             │             │             │           │
-├───────┴─────────────┴─────────────┴─────────────┴───────────┤
-│                     State Management                         │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────────────────────────────────────────────┐    │
-│  │         Application State (Cities, Times)            │    │
-│  │  • Selected cities list                              │    │
-│  │  • Current time (updated every second)               │    │
-│  │  • Meeting time input state                          │    │
-│  └─────────────────────────────────────────────────────┘    │
-├─────────────────────────────────────────────────────────────┤
-│                     Service Layer                            │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │ Time Service │  │ TZ Converter │  │ Persistence  │      │
-│  │ (updates)    │  │ (Intl API)   │  │ (localStorage)│     │
-│  └──────────────┘  └──────────────┘  └──────────────┘      │
-├─────────────────────────────────────────────────────────────┤
-│                   Browser Native APIs                        │
-│  • Intl.DateTimeFormat (timezone display)                    │
-│  • localStorage (persistence)                                │
-│  • setInterval (real-time updates)                           │
-└─────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────┐
+│                          HTML Root Layer                              │
+│  <html class="dark">  ← Theme State Applied Here                     │
+├──────────────────────────────────────────────────────────────────────┤
+│                         Design Tokens                                 │
+│  CSS Variables (@theme directive in index.css)                        │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐                  │
+│  │  Light Mode │  │  Dark Mode  │  │  Semantic   │                  │
+│  │  Palette    │  │  Palette    │  │  Tokens     │                  │
+│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘                  │
+│         └────────────────┴────────────────┘                          │
+├──────────────────────────────────────────────────────────────────────┤
+│                      Theme Provider Layer                             │
+│  React Context or Zustand Store                                       │
+│  ┌────────────────────────────────────────────────────────┐          │
+│  │  Theme State: { theme, setTheme }                      │          │
+│  │  System Detection: prefers-color-scheme listener       │          │
+│  │  Persistence: localStorage sync                        │          │
+│  └────────────────────────────────────────────────────────┘          │
+├──────────────────────────────────────────────────────────────────────┤
+│                       Component Layer                                 │
+│  UI Components consume theme via Tailwind utilities                   │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐            │
+│  │  Button  │  │   Card   │  │  Clock   │  │  Input   │            │
+│  │ (CVA)    │  │ (Base)   │  │ (Domain) │  │ (CVA)    │            │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘            │
+│       │             │             │             │                    │
+│       └─────────────┴─────────────┴─────────────┘                    │
+│         All use dark: prefix for dark mode styles                    │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Component Responsibilities
 
 | Component | Responsibility | Typical Implementation |
 |-----------|----------------|------------------------|
-| **Clock Display** | Render current time for each city with timezone | React/Vue component using `Intl.DateTimeFormat` for formatting |
-| **Meeting Planner** | Show time conversions for proposed meeting time | Component that converts input time to all tracked timezones |
-| **City Manager** | Add/remove cities from tracked list | Form component with timezone autocomplete, persists to state |
-| **Time Input** | Accept meeting time in user's timezone | Input field with timezone context (user's default) |
-| **Time Service** | Maintain current time, trigger updates | `setInterval` or `requestAnimationFrame` to update every 1000ms |
-| **TZ Converter** | Convert times between timezones | Wrapper around `Intl.DateTimeFormat` and native `Date` |
-| **Persistence** | Save/load city preferences | `localStorage` interface for reading/writing city list |
+| **HTML Root** | Applies `.dark` class when dark mode active | JavaScript sets class on `<html>` element |
+| **Design Tokens** | CSS variables for colors, spacing, typography | `@theme` directive in index.css with light/dark variants |
+| **Theme Provider** | Detects system preference, manages theme state, persists to localStorage | React Context + useEffect or Zustand store extension |
+| **UI Components** | Apply theme-aware styles using Tailwind dark: variants | `dark:bg-gray-900` utilities in className strings |
+| **CVA Components** | Define variant-based styling with dark mode support | class-variance-authority with dark: utilities in variant definitions |
 
 ## Recommended Project Structure
 
+**Current Structure (v1.0):**
 ```
 src/
-├── components/           # UI components
-│   ├── ClockDisplay.tsx  # Individual timezone clock
-│   ├── ClockList.tsx     # Container for multiple clocks
-│   ├── MeetingPlanner.tsx# Time conversion interface
-│   └── CitySelector.tsx  # Add/remove city interface
-├── services/             # Business logic
-│   ├── timeService.ts    # Current time management
-│   ├── timezoneConverter.ts  # TZ conversion utilities
-│   └── storage.ts        # localStorage wrapper
-├── hooks/                # React hooks (if using React)
-│   ├── useCurrentTime.ts # Hook for real-time updates
-│   ├── useCities.ts      # Hook for city list management
-│   └── useTimezoneConverter.ts  # Hook for conversions
-├── types/                # TypeScript types
-│   └── index.ts          # City, Timezone types
-├── utils/                # Utilities
-│   └── timezones.ts      # Timezone validation, constants
-└── App.tsx               # Root component
+├── components/
+│   ├── ui/                    # Reusable UI primitives (Button, Card, Input, etc.)
+│   │   └── *.tsx             # CVA-based components with variant support
+│   ├── Clock.tsx             # Domain component (uses Card)
+│   ├── ClockList.tsx         # Domain component
+│   ├── MeetingPlanner.tsx    # Domain component
+│   └── ...                   # Other domain components
+├── stores/
+│   └── useTimezoneStore.ts   # Zustand store with persistence
+├── lib/
+│   ├── utils.ts              # cn() utility for className merging
+│   └── timezones.ts          # Domain logic
+├── index.css                 # @theme directive, CSS variables, custom variants
+└── App.tsx                   # Root component
+```
+
+**Proposed Structure (v1.1 - Dark Mode):**
+```
+src/
+├── components/
+│   ├── ui/                    # NO CHANGES - already dark-mode ready
+│   ├── Clock.tsx             # MODIFY - update day/night backgrounds
+│   ├── ClockList.tsx         # NO CHANGES - inherits theme
+│   ├── MeetingPlanner.tsx    # NO CHANGES - inherits theme
+│   ├── ThemeToggle.tsx       # NEW - three-way toggle (light/dark/system)
+│   └── ...                   # MODIFY - update hardcoded colors
+├── stores/
+│   └── useTimezoneStore.ts   # MODIFY - add theme state + actions
+├── lib/
+│   ├── utils.ts              # NO CHANGES
+│   ├── timezones.ts          # NO CHANGES
+│   └── theme.ts              # NEW - theme detection, FOUC prevention
+├── index.css                 # MODIFY - refine design tokens for monochrome
+├── App.tsx                   # MODIFY - remove hardcoded bg-blue-600 header
+└── index.html                # MODIFY - add inline script to prevent FOUC
 ```
 
 ### Structure Rationale
 
-- **components/:** Pure presentation components that receive data via props. Each clock/UI element is isolated for reusability and testing.
-- **services/:** Framework-agnostic business logic. Can be tested independently and reused across different UI frameworks.
-- **hooks/:** React-specific state management logic. Separates stateful behavior from presentation.
-- **types/:** Centralized type definitions ensure consistency across timezone references and city data structures.
-- **utils/:** Pure functions for timezone validation, IANA timezone name lists, and helper utilities.
+- **lib/theme.ts:** Centralizes theme detection and system preference listening. Prevents FOUC by providing inline script generation.
+- **stores/useTimezoneStore.ts:** Already has persistence middleware — extending with theme state maintains consistency.
+- **components/ThemeToggle.tsx:** Separate component follows existing pattern (like ModeToggle.tsx).
+- **index.css:** Tailwind 4.2 uses `@theme` directive for design tokens — all customization stays in CSS.
+- **components/ui/*:** No changes needed — these already use semantic color tokens (primary, muted, etc.) which adapt to dark mode automatically.
 
 ## Architectural Patterns
 
-### Pattern 1: Browser-Native Timezone Handling
+### Pattern 1: Class-Based Dark Mode with Custom Variant
 
-**What:** Use `Intl.DateTimeFormat` for all timezone display and conversion, avoiding external timezone libraries.
+**What:** Tailwind 4.2's `@custom-variant` directive defines a custom `dark:` selector that activates when `.dark` class is present on any ancestor element.
 
-**When to use:** Modern web applications targeting evergreen browsers (2017+). Ideal for lightweight applications that don't need historical timezone data or complex DST calculations beyond browser capabilities.
+**When to use:** When you need manual control over dark mode (allows user preference + system detection).
 
 **Trade-offs:**
-- **Pros:** Zero bundle size for timezone data, always up-to-date (browser maintains timezone DB), excellent performance
-- **Cons:** Limited control over formatting edge cases, relies on browser implementation quality
+- **Pros:** Full control, works offline, instant switching, user preference respected
+- **Cons:** Requires JavaScript (but app already requires JS for React)
 
 **Example:**
-```typescript
-// Service layer - timezone conversion
-export function formatTimeInTimezone(
-  date: Date, 
-  timezone: string, 
-  locale = 'en-US'
-): string {
-  return new Intl.DateTimeFormat(locale, {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-    timeZone: timezone
-  }).format(date);
+```css
+/* src/index.css */
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Light mode colors */
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  /* ... */
 }
 
-// Component usage
-function ClockDisplay({ timezone, cityName }: ClockProps) {
-  const [time, setTime] = useState(new Date());
-  
-  useEffect(() => {
-    const interval = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(interval);
-  }, []);
-  
-  const formattedTime = formatTimeInTimezone(time, timezone);
-  
-  return <div>{cityName}: {formattedTime}</div>;
+:root {
+  /* Light mode defaults */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+}
+
+.dark {
+  /* Dark mode overrides */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
 }
 ```
 
-### Pattern 2: Single Source of Truth for Time
-
-**What:** Maintain one "current time" value in state, updated at regular intervals. All timezone displays derive from this single timestamp.
-
-**When to use:** When showing multiple clocks simultaneously. Ensures all clocks stay synchronized and reduces update complexity.
-
-**Trade-offs:**
-- **Pros:** Synchronized displays, single update loop, predictable behavior
-- **Cons:** All components re-render on every tick (mitigate with `React.memo` or similar)
-
-**Example:**
-```typescript
-// Hook for managing current time
-export function useCurrentTime(intervalMs = 1000) {
-  const [currentTime, setCurrentTime] = useState(() => new Date());
-  
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTime(new Date());
-    }, intervalMs);
-    
-    return () => clearInterval(interval);
-  }, [intervalMs]);
-  
-  return currentTime;
-}
-
-// App component
-function App() {
-  const currentTime = useCurrentTime();
-  const cities = useCities();
-  
-  return (
-    <div>
-      {cities.map(city => (
-        <ClockDisplay 
-          key={city.timezone} 
-          currentTime={currentTime} 
-          city={city} 
-        />
-      ))}
-    </div>
-  );
-}
+**Usage in components:**
+```tsx
+<div className="bg-background text-foreground dark:bg-gray-900">
+  {/* Automatically responds to .dark class on <html> */}
+</div>
 ```
 
-### Pattern 3: Immutable Time Calculations
+### Pattern 2: Zustand Store Extension for Theme State
 
-**What:** Never mutate Date objects. Always create new Date instances for conversions and calculations.
+**What:** Extend existing Zustand store with theme-related state and actions, leveraging existing persistence middleware.
 
-**When to use:** Always. JavaScript's Date object is mutable, which causes bugs when passed between components.
+**When to use:** When you already have Zustand in the project and want consistent state management.
 
 **Trade-offs:**
-- **Pros:** Prevents subtle bugs, easier to reason about, works well with React's rendering model
-- **Cons:** Slightly more memory allocations (negligible in practice)
+- **Pros:** Single source of truth, existing persistence works, no new dependencies
+- **Cons:** Couples theme to app store (acceptable for this use case)
 
 **Example:**
 ```typescript
-// BAD - mutates date
-function addHours(date: Date, hours: number): Date {
-  date.setHours(date.getHours() + hours);
-  return date;
+// stores/useTimezoneStore.ts
+interface TimezoneStore {
+  // Existing state
+  cities: string[]
+  timeFormat: '12h' | '24h'
+  // ... other existing state
+
+  // NEW: Theme state
+  theme: 'light' | 'dark' | 'system'
+  setTheme: (theme: 'light' | 'dark' | 'system') => void
 }
 
-// GOOD - returns new date
-function addHours(date: Date, hours: number): Date {
-  return new Date(date.getTime() + hours * 60 * 60 * 1000);
-}
-
-// Meeting time conversion example
-function convertMeetingTime(
-  timeInUserTz: Date,
-  targetTimezone: string
-): string {
-  // Create new Date from timestamp (immutable operation)
-  const meetingTime = new Date(timeInUserTz.getTime());
-  return formatTimeInTimezone(meetingTime, targetTimezone);
-}
+export const useTimezoneStore = create<TimezoneStore>()(
+  persist(
+    (set) => ({
+      // Existing state...
+      cities: [...],
+      timeFormat: '12h',
+      
+      // NEW: Theme state
+      theme: 'system',
+      setTheme: (theme) => set({ theme }),
+    }),
+    {
+      name: 'timezone-viewer-storage',
+      partialize: (state) => ({
+        cities: state.cities,
+        timeFormat: state.timeFormat,
+        theme: state.theme, // Persist theme preference
+      }),
+    }
+  )
+)
 ```
 
-### Pattern 4: localStorage for City Persistence
+### Pattern 3: FOUC Prevention with Inline Script
 
-**What:** Store user's city list in `localStorage`, load on mount, save on changes.
+**What:** Place theme detection script inline in `<head>` before React hydrates to prevent flash of unstyled content.
 
-**When to use:** Simple applications without backend authentication. Ideal for personal tools where data doesn't need to sync across devices.
+**When to use:** Always when implementing dark mode — this is critical for good UX.
 
 **Trade-offs:**
-- **Pros:** No backend required, instant persistence, works offline
-- **Cons:** No cross-device sync, vulnerable to browser data clearing, limited to ~5MB
+- **Pros:** Zero visual flicker, instant theme application
+- **Cons:** Inline script in HTML (acceptable for critical rendering path)
+
+**Example:**
+```html
+<!-- index.html -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Runs BEFORE any CSS or React loads
+      (function() {
+        const theme = localStorage.getItem('timezone-viewer-storage')
+          ? JSON.parse(localStorage.getItem('timezone-viewer-storage')).state.theme
+          : 'system';
+        
+        if (theme === 'dark' || 
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <!-- ... rest of head -->
+  </head>
+```
+
+### Pattern 4: CVA Dark Mode Variants
+
+**What:** class-variance-authority (CVA) already used in ui/ components. Dark mode utilities work seamlessly within CVA variant definitions.
+
+**When to use:** Already established pattern in codebase — continue using for consistency.
+
+**Trade-offs:**
+- **Pros:** Type-safe variants, co-located styling logic, supports dark: prefix
+- **Cons:** More verbose than plain className strings (but already adopted)
 
 **Example:**
 ```typescript
-// Storage service
-const STORAGE_KEY = 'timezone-cities';
+// components/ui/button.tsx (EXISTING PATTERN)
+const buttonVariants = cva(
+  "inline-flex items-center justify-center rounded-lg transition-colors",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        ghost: "hover:bg-muted dark:hover:bg-muted/50", // Dark variant here
+        outline: "border border-input dark:border-input/50", // And here
+      },
+    },
+  }
+)
+```
 
-export function saveCities(cities: City[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cities));
-}
+### Pattern 5: System Preference Listening
 
-export function loadCities(): City[] {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  return stored ? JSON.parse(stored) : [];
-}
+**What:** Use `window.matchMedia()` to detect OS-level dark mode preference and listen for changes.
 
-// Hook
-export function useCities() {
-  const [cities, setCities] = useState<City[]>(() => loadCities());
+**When to use:** When theme is set to 'system' mode.
+
+**Trade-offs:**
+- **Pros:** Respects user's OS setting, battery-efficient (uses media query)
+- **Cons:** Requires cleanup in useEffect
+
+**Example:**
+```typescript
+// lib/theme.ts or component
+useEffect(() => {
+  const theme = useTimezoneStore((state) => state.theme);
   
-  const addCity = (city: City) => {
-    const updated = [...cities, city];
-    setCities(updated);
-    saveCities(updated);
-  };
+  if (theme !== 'system') return; // Only listen when in system mode
   
-  const removeCity = (timezone: string) => {
-    const updated = cities.filter(c => c.timezone !== timezone);
-    setCities(updated);
-    saveCities(updated);
-  };
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   
-  return { cities, addCity, removeCity };
-}
+  function handleChange(e: MediaQueryListEvent) {
+    document.documentElement.classList.toggle('dark', e.matches);
+  }
+  
+  // Set initial state
+  document.documentElement.classList.toggle('dark', mediaQuery.matches);
+  
+  // Listen for changes
+  mediaQuery.addEventListener('change', handleChange);
+  
+  return () => mediaQuery.removeEventListener('change', handleChange);
+}, [theme]);
 ```
 
 ## Data Flow
 
-### Current Time Display Flow
+### Theme State Flow
 
 ```
-setInterval (every 1000ms)
+User Interaction (Toggle Click)
     ↓
-State Update (new Date())
+ThemeToggle Component → setTheme('dark')
     ↓
-Component Re-render
-    ↓
-formatTimeInTimezone() for each city
-    ↓
-Intl.DateTimeFormat.format()
-    ↓
-Display to user
+Zustand Store (useTimezoneStore)
+    ↓ (state update)
+    ├─→ localStorage (persist middleware writes)
+    └─→ React re-render
+         ↓
+    useEffect in App/Provider
+         ↓
+    document.documentElement.classList.add('dark')
+         ↓
+    Tailwind CSS applies .dark variant styles
+         ↓
+    All components re-render with dark mode
 ```
 
-### Meeting Time Conversion Flow
+### System Preference Detection Flow
 
 ```
-User inputs time in their timezone (e.g., "3:00 PM")
+Page Load
     ↓
-Parse to Date object in user's timezone
+Inline <script> in <head> (BEFORE React)
     ↓
-For each tracked city:
+1. Read localStorage → theme preference
+2. If 'system' → check window.matchMedia('(prefers-color-scheme: dark)')
+3. Apply .dark class immediately
     ↓
-Convert Date to target timezone using Intl.DateTimeFormat
+CSS loads with correct theme (no FOUC)
     ↓
-Display converted time alongside city name
-```
-
-### City Management Flow
-
-```
-User selects city/timezone
+React hydrates (theme already applied)
     ↓
-Validate timezone (check against IANA list)
-    ↓
-Add to state array
-    ↓
-Save to localStorage
-    ↓
-Component re-renders with new city
-    ↓
-setInterval includes new city in updates
+useEffect sets up mediaQuery listener for system changes
 ```
 
 ### Key Data Flows
 
-1. **Real-time updates:** `setInterval` → state → all clock components (fan-out pattern)
-2. **User input:** Input component → state → localStorage (write-through cache)
-3. **Initial load:** localStorage → state → UI (cache-first pattern)
-4. **Timezone conversion:** Always through `Intl.DateTimeFormat`, never manual offset math
+1. **Initial Load:** Inline script → localStorage → system detection → .dark class applied → React hydrates with correct theme
+2. **User Toggle:** ThemeToggle → Zustand action → localStorage persist → useEffect → .dark class toggle → CSS cascade
+3. **System Change:** OS theme changes → mediaQuery listener fires → .dark class toggle (only if theme='system')
+
+## Integration Points with Existing Architecture
+
+### New Components
+
+| Component | Type | Integration Point | Dependencies |
+|-----------|------|-------------------|--------------|
+| `ThemeToggle.tsx` | UI Component | Header (App.tsx) | useTimezoneStore hook |
+| `lib/theme.ts` | Utility | Imported by App.tsx and index.html script | None |
+
+### Modified Components
+
+| Component | Changes Required | Integration Impact |
+|-----------|------------------|-------------------|
+| **App.tsx** | Remove `bg-blue-600` from header, add ThemeToggle | Replaces hardcoded color with semantic token |
+| **Clock.tsx** | Update day/night backgrounds from `bg-amber-50` to semantic | Uses design tokens instead of specific colors |
+| **index.css** | Refine color tokens for monochrome palette | All components inherit new tokens |
+| **useTimezoneStore.ts** | Add theme state + setTheme action | Existing components unaffected, new components can access theme |
+| **index.html** | Add inline FOUC prevention script | Runs before React, zero impact on app logic |
+
+### Component Dependencies (Build Order)
+
+**Phase 1: Foundation (No Dependencies)**
+1. Update `index.css` - Design tokens
+2. Create `lib/theme.ts` - Utility functions
+
+**Phase 2: State Management (Depends on Phase 1)**
+3. Extend `useTimezoneStore.ts` - Theme state
+
+**Phase 3: UI Components (Depends on Phase 1-2)**
+4. Create `ThemeToggle.tsx` - New component
+5. Update `Clock.tsx` - Use semantic tokens
+6. Update `App.tsx` - Remove hardcoded colors, add ThemeToggle
+
+**Phase 4: FOUC Prevention (Depends on Phase 2-3)**
+7. Update `index.html` - Inline script
+
+## Design Token Organization
+
+### Semantic Token Structure
+
+```css
+/* index.css - Design Tokens */
+
+/* Grayscale Scale (monochrome palette) */
+--color-gray-50: oklch(0.99 0 0);    /* Almost white */
+--color-gray-100: oklch(0.97 0 0);   /* Light gray */
+--color-gray-200: oklch(0.93 0 0);
+--color-gray-300: oklch(0.87 0 0);
+--color-gray-500: oklch(0.55 0 0);   /* Mid gray */
+--color-gray-700: oklch(0.37 0 0);
+--color-gray-800: oklch(0.28 0 0);
+--color-gray-900: oklch(0.21 0 0);
+--color-gray-950: oklch(0.13 0 0);   /* Almost black */
+
+/* Semantic Tokens (Light Mode) */
+:root {
+  --background: oklch(1 0 0);           /* White */
+  --foreground: oklch(0.145 0 0);       /* Near-black */
+  --card: oklch(0.99 0 0);              /* Slight off-white */
+  --card-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);          /* Dark gray */
+  --primary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.97 0 0);             /* Light gray */
+  --muted-foreground: oklch(0.556 0 0); /* Mid gray */
+  --border: oklch(0.922 0 0);           /* Very light gray */
+  /* Accent for subtle highlights */
+  --accent: oklch(0.488 0.243 264.376); /* Minimal blue */
+}
+
+/* Semantic Tokens (Dark Mode) */
+.dark {
+  --background: oklch(0.145 0 0);       /* Near-black */
+  --foreground: oklch(0.985 0 0);       /* Near-white */
+  --card: oklch(0.205 0 0);             /* Dark gray */
+  --card-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);          /* Light gray */
+  --primary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);            /* Darker gray */
+  --muted-foreground: oklch(0.708 0 0); /* Lighter mid gray */
+  --border: oklch(1 0 0 / 10%);         /* White with alpha */
+  --accent: oklch(0.488 0.243 264.376); /* Same accent */
+}
+```
+
+### Typography Tokens
+
+```css
+/* Typography Scale (already exists, verify hierarchy) */
+@theme inline {
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-heading: var(--font-sans);
+}
+
+/* Usage in components */
+text-base   → 1rem (16px) - Body text
+text-lg     → 1.125rem (18px) - Large body
+text-xl     → 1.25rem (20px) - Subheadings
+text-2xl    → 1.5rem (24px) - Headings (h1 equivalent)
+text-sm     → 0.875rem (14px) - Small text, labels
+text-xs     → 0.75rem (12px) - Fine print
+```
 
 ## Scaling Considerations
 
 | Scale | Architecture Adjustments |
 |-------|--------------------------|
-| 1-10 cities | Simple array in state, no virtualization needed. Single interval updates all clocks. |
-| 10-100 cities | Consider virtualization (react-window) to render only visible clocks. Batch state updates to reduce re-renders. |
-| 100+ cities | Virtualization required. Consider web workers for time calculations if performance degrades. Use `React.memo` aggressively. |
+| 0-10k users | Current client-side theme management sufficient. No server required. |
+| 10k-100k users | Consider CDN caching strategies for CSS. Current architecture scales without changes. |
+| 100k+ users | Same as above — theme is client-side, no backend impact. |
 
 ### Scaling Priorities
 
-1. **First bottleneck:** Re-rendering all components every second
-   - **Fix:** Use `React.memo` to prevent unnecessary re-renders, only update when time changes significantly (minute-level changes for most displays)
-   - **Alternative:** Update only visible clocks if using virtualization
+1. **First bottleneck:** CSS bundle size (not an issue — dark mode adds <1kB)
+2. **Second bottleneck:** JavaScript bundle size (Zustand store extension adds ~0 bytes, theme utilities ~200 bytes)
 
-2. **Second bottleneck:** localStorage write performance with large city lists
-   - **Fix:** Debounce saves (wait 500ms after last change before writing)
-   - **Alternative:** Move to IndexedDB for larger datasets
-
-3. **Third bottleneck:** Initial load time with many cities
-   - **Fix:** Progressive rendering - show first 10 cities immediately, render rest after initial paint
-   - **Alternative:** Server-side rendering (SSR) if using Next.js or similar
+**Conclusion:** Dark mode architecture has zero scaling concerns. All theme logic runs client-side with localStorage persistence.
 
 ## Anti-Patterns
 
-### Anti-Pattern 1: Manual UTC Offset Calculations
+### Anti-Pattern 1: Using React State for Initial Theme Detection
 
-**What people do:** Calculate timezone offsets manually (e.g., `date.getTimezoneOffset()`) and do arithmetic
-**Why it's wrong:** Breaks during DST transitions, doesn't handle historical timezone changes, error-prone
-**Do this instead:** Always use `Intl.DateTimeFormat` with the `timeZone` option. Let the browser handle all offset calculations.
+**What people do:** Detect theme in `useState` or `useEffect` after component mounts.
 
-```typescript
-// BAD
-function convertToLA(date: Date): string {
-  const offset = -8; // Wrong during DST!
-  const laTime = new Date(date.getTime() + offset * 60 * 60 * 1000);
-  return laTime.toLocaleString();
-}
+**Why it's wrong:** Causes FOUC — component renders with wrong theme, then flickers when useEffect updates.
 
-// GOOD
-function convertToLA(date: Date): string {
-  return new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Los_Angeles',
-    hour: 'numeric',
-    minute: '2-digit'
-  }).format(date);
-}
+**Do this instead:** Use inline script in `<head>` to apply theme before React hydrates. Use Zustand for subsequent updates.
+
+### Anti-Pattern 2: Duplicating Color Values in Components
+
+**What people do:** `bg-gray-900 dark:bg-gray-100` everywhere instead of using semantic tokens.
+
+**Why it's wrong:** Changing the monochrome palette requires updating every component. Violates DRY.
+
+**Do this instead:** Use semantic tokens: `bg-background text-foreground`. Update design tokens in index.css to affect all components.
+
+### Anti-Pattern 3: Separate Theme Context + Zustand Store
+
+**What people do:** Create a separate ThemeContext when Zustand already exists for app state.
+
+**Why it's wrong:** Multiple sources of truth. Theme state isn't shared with other app state (like which view is active). Extra boilerplate.
+
+**Do this instead:** Extend existing Zustand store with theme state. Uses existing persistence middleware automatically.
+
+### Anti-Pattern 4: Over-Customizing UI Component Colors
+
+**What people do:** Add `dark:*` variants to every ui/ component for specific colors.
+
+**Why it's wrong:** ui/ components already use semantic tokens (primary, muted, etc.) which adapt automatically. Adding specific colors breaks the design system.
+
+**Do this instead:** Only update ui/ components if semantic token mapping is wrong. Most changes belong in index.css, not components.
+
+### Anti-Pattern 5: Client-Side Only System Detection (No Inline Script)
+
+**What people do:** Rely on useEffect to detect system preference and apply theme.
+
+**Why it's wrong:** FOUC guaranteed — user sees light mode flash before dark mode kicks in.
+
+**Do this instead:** Inline script in `<head>` (Pattern 3). Accept the trade-off of inline JavaScript for critical rendering path.
+
+## Component Refactoring Approach
+
+### Strategy: Minimal Disruption
+
+**Principle:** Leverage existing architecture. Don't rewrite what already works.
+
+### Audit Results
+
+| Component Category | Changes Required | Rationale |
+|-------------------|------------------|-----------|
+| **ui/ components** | NONE | Already use semantic tokens (primary, muted, border). Tokens update → components adapt. |
+| **Clock.tsx** | MINIMAL | Replace hardcoded `bg-amber-50` (day) and `bg-slate-900/10` (night) with semantic tokens. |
+| **App.tsx** | MINIMAL | Remove `bg-blue-600` from header, replace with `bg-primary`. Add ThemeToggle to header. |
+| **Other domain components** | AUDIT | Check for hardcoded color classes. Replace with semantic tokens if found. |
+
+### Refactoring Checklist
+
+**Before modifying any component:**
+1. [ ] Does it use hardcoded color classes? (bg-blue-*, text-red-*, etc.)
+2. [ ] Does it use semantic tokens? (bg-background, text-muted-foreground, etc.)
+3. [ ] Does it need dark: variants or will token updates handle it?
+
+**If semantic tokens used:** No changes needed.
+**If hardcoded colors found:** Replace with semantic token equivalent.
+
+### Migration Path
+
 ```
+Old (hardcoded):  bg-blue-600 text-white
+New (semantic):   bg-primary text-primary-foreground
 
-### Anti-Pattern 2: Using Moment.js in New Projects
+Old (hardcoded):  bg-gray-100 text-gray-900
+New (semantic):   bg-muted text-foreground
 
-**What people do:** Add Moment.js or Moment-Timezone for date handling
-**Why it's wrong:** 
-- Moment.js is in maintenance mode (no new features)
-- Large bundle size (67KB+ with timezone data)
-- Mutable API leads to bugs
-- Modern browsers have native APIs that cover 90% of use cases
-
-**Do this instead:** 
-- Use native `Intl.DateTimeFormat` for display
-- Use native `Date` for calculations
-- If you need more features, use Day.js (2KB) or date-fns (tree-shakeable)
-- For complex timezone logic, use Temporal API (when available) or Luxon
-
-### Anti-Pattern 3: Different Time Sources per Component
-
-**What people do:** Each clock component creates its own `setInterval` and maintains separate time state
-**Why it's wrong:** 
-- Clocks get out of sync
-- Multiple intervals waste resources
-- Difficult to pause/resume updates
-- Harder to test
-
-**Do this instead:** Single source of truth pattern (see Pattern 2 above)
-
-### Anti-Pattern 4: Storing Timezone Offsets Instead of Names
-
-**What people do:** Save offset values like "-08:00" or "-480" instead of IANA timezone names
-**Why it's wrong:** 
-- Offsets change with DST
-- Offsets don't uniquely identify timezones
-- Can't reconstruct timezone from offset alone
-- Breaks historical date conversions
-
-**Do this instead:** Always store IANA timezone identifiers (e.g., "America/Los_Angeles", "Europe/Dublin")
-
-```typescript
-// BAD
-interface City {
-  name: string;
-  offset: number; // -480 for PST
-}
-
-// GOOD
-interface City {
-  name: string;
-  timezone: string; // "America/Los_Angeles"
-}
+Old (hardcoded):  bg-amber-50 (Clock day mode)
+New (semantic):   bg-card (or new token: --color-clock-day)
 ```
-
-### Anti-Pattern 5: Updating Every Clock Every Second
-
-**What people do:** Re-render all components every second even when only the seconds changed
-**Why it's wrong:** Unnecessary re-renders waste CPU, especially with many clocks
-
-**Do this instead:** 
-- For displays without seconds, update only when minute changes
-- Use `React.memo` with custom comparison to skip re-renders when formatted output hasn't changed
-- Consider using CSS animations for second hand on analog clocks
-
-```typescript
-// Optimized: only re-render when minute changes
-const ClockDisplay = React.memo(
-  ({ currentTime, city }: ClockProps) => {
-    const formatted = formatTimeInTimezone(currentTime, city.timezone);
-    return <div>{city.name}: {formatted}</div>;
-  },
-  (prev, next) => {
-    // Only re-render if minute changed
-    const prevMin = prev.currentTime.getMinutes();
-    const nextMin = next.currentTime.getMinutes();
-    return prevMin === nextMin && prev.city.timezone === next.city.timezone;
-  }
-);
-```
-
-## Integration Points
-
-### External Services
-
-| Service | Integration Pattern | Notes |
-|---------|---------------------|-------|
-| **Intl.DateTimeFormat** | Direct browser API | No configuration needed. Check `Intl.DateTimeFormat.supportedLocalesOf()` for locale support. |
-| **localStorage** | Direct browser API | Wrap in try-catch (can fail in private mode). Max ~5MB storage. |
-| **Timezone Database** | Via browser's built-in IANA DB | Updated by OS/browser updates, no manual maintenance needed. |
-
-### Internal Boundaries
-
-| Boundary | Communication | Notes |
-|----------|---------------|-------|
-| **Component ↔ State** | Props down, callbacks up | Unidirectional data flow, typical React pattern |
-| **Component ↔ Service** | Direct function calls | Services are pure functions, no state |
-| **State ↔ Storage** | Synchronous read/write | localStorage is synchronous API |
-| **Timer ↔ State** | `setInterval` callback | Consider cleanup in `useEffect` return |
-
-## Build Order Recommendations
-
-Based on component dependencies, suggested implementation order:
-
-### Phase 1: Foundation
-1. **Type definitions** - Define `City`, `Timezone` types first
-2. **Timezone utilities** - Validation functions, IANA timezone list constants
-3. **Time service** - Current time management with `setInterval`
-
-### Phase 2: Core Display
-4. **Timezone converter service** - Wrapper around `Intl.DateTimeFormat`
-5. **ClockDisplay component** - Single timezone clock
-6. **ClockList component** - Container for multiple clocks
-7. **Basic state management** - Array of cities in state
-
-### Phase 3: Persistence
-8. **Storage service** - localStorage wrapper
-9. **City management hooks/state** - Add/remove cities with persistence
-
-### Phase 4: Meeting Planner
-10. **Time input component** - Parse user input to Date
-11. **Meeting planner component** - Convert input time to all timezones
-12. **City selector component** - UI for adding cities
-
-### Rationale for Order
-
-- **Foundation first:** Types and utilities are dependencies for everything else
-- **Display before input:** User needs to see clocks working before adding meeting planner
-- **Persistence after core:** localStorage is enhancement, not blocker for functionality
-- **Meeting planner last:** Builds on all other components, most complex feature
-
-This order allows for incremental delivery - each phase produces a working application with increasing functionality.
 
 ## Sources
 
-**High Confidence:**
-- [MDN: Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) - Official browser API documentation
-- [Day.js Architecture](https://day.js.org/docs/en/timezone/timezone) - Plugin-based timezone handling patterns
-- [Moment Timezone](https://momentjs.com/timezone/) - Historical reference for timezone data management patterns
-- [Luxon GitHub](https://github.com/moment/luxon) - Modern immutable timezone library patterns
-- [date-fns GitHub](https://github.com/date-fns/date-fns) - Functional composition patterns for date handling
-- [TC39 Temporal Proposal](https://tc39.es/proposal-temporal/docs/) - Future standard for timezone-aware date handling
-
-**Medium Confidence:**
-- GitHub repository surveys - Common patterns in world clock and timezone converter applications
-- Multiple open-source implementations showing component-based architectures with React/TypeScript
+- **Tailwind CSS Dark Mode:** https://tailwindcss.com/docs/dark-mode — Class-based strategy, @custom-variant syntax (HIGH confidence, official docs)
+- **Tailwind CSS v4.0 Beta:** https://tailwindcss.com/blog/tailwindcss-v4-beta — CSS-first configuration, @theme directive (HIGH confidence, official announcement)
+- **Tailwind CSS Adding Custom Styles:** https://tailwindcss.com/docs/adding-custom-styles — @theme directive usage (HIGH confidence, official docs)
+- **Tailwind CSS Customizing Colors:** https://tailwindcss.com/docs/customizing-colors — Monochrome palette, semantic naming (HIGH confidence, official docs)
+- **Tailwind CSS Typography:** https://tailwindcss.com/docs/font-size — Typography scale, line heights (HIGH confidence, official docs)
+- **React useEffect:** https://react.dev/reference/react/useEffect — Synchronizing with external systems (theme detection) (HIGH confidence, official docs)
+- **React Context:** https://react.dev/learn/passing-data-deeply-with-context — Theme management via Context (HIGH confidence, official docs)
+- **MDN prefers-color-scheme:** https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme — System preference detection (HIGH confidence, official docs)
+- **CVA (class-variance-authority):** https://cva.style/docs — Component variant patterns (MEDIUM confidence, official docs but limited detail retrieved)
+- **Existing codebase analysis:** index.css, useTimezoneStore.ts, ui/ components — Current patterns (HIGH confidence, direct code inspection)
 
 ---
-*Architecture research for: Team Timezone Viewer*
-*Researched: 2026-04-08*
+*Architecture research for: Dark Mode & Design System Integration (React + Tailwind CSS 4.2)*
+*Researched: 2026-04-09*
