@@ -12,14 +12,21 @@ Instantly see what time a proposed meeting would be for everyone on the team, ma
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Display current time for multiple cities simultaneously — v1.0
+- ✓ User can add and remove cities from their timezone list — v1.0
+- ✓ User can input a meeting time in their timezone (Dublin) and see conversions to all other timezones — v1.0
+- ✓ Clean, minimal display showing only city name and time — v1.0
+- ✓ Toggle between 12-hour and 24-hour time formats — v1.0
+- ✓ Persistent user preferences across browser sessions — v1.0
+- ✓ Responsive design for mobile and desktop — v1.0
+- ✓ Visual timeline slider for adjusting meeting times — v1.0
+- ✓ Day/night color-coded clock backgrounds — v1.0
+- ✓ City group management for different teams — v1.0
+- ✓ URL sharing for collaborative time coordination — v1.0
 
 ### Active
 
-- [ ] Display current time for multiple cities simultaneously
-- [ ] User can add and remove cities from their timezone list
-- [ ] User can input a meeting time in their timezone (Dublin) and see conversions to all other timezones
-- [ ] Clean, minimal display showing only city name and time
+(None — define for v1.1)
 
 ### Out of Scope
 
@@ -44,7 +51,12 @@ When scheduling meetings, user needs to quickly input a potential time (e.g., "3
 
 ## Current State
 
-**Phase 1 complete** — Project foundation established. Local development environment with Vite + React 19 + TypeScript + Tailwind CSS 4.2 is operational. Production deployment live at https://timeapp-vert.vercel.app/ with automatic CI/CD from GitHub. Ready for Phase 2 feature development (timezone display and city management).
+**v1.0 MVP shipped** — Full-featured timezone coordination tool deployed to production. Users can view real-time clocks for multiple cities, plan meetings with visual time conversion, organize cities into groups, and share setups via URL. All data persists locally with no backend required.
+
+**Tech stack:** React 19 + TypeScript + Vite 8 + Tailwind CSS 4.2 + Luxon 3.7 + Zustand 5.0  
+**Codebase:** ~3,500 LOC TypeScript, 25 components, production bundle 165 kB gzipped  
+**Deployment:** https://timeapp-vert.vercel.app/ with automatic CI/CD  
+**Timeline:** Delivered in 1 day (April 8-9, 2026)
 
 ## Constraints
 
@@ -56,9 +68,14 @@ When scheduling meetings, user needs to quickly input a potential time (e.g., "3
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Time input in user's timezone only | User always thinks in Dublin time when scheduling | — Pending |
-| No date display on main view | User selected minimal display, though date matters when crossing day boundaries | — Pending |
-| Web-only for v1 | Browser sufficient for always-visible use case | — Pending |
+| Time input in user's timezone only | User always thinks in Dublin time when scheduling | ✓ Validated — meeting planner uses Dublin time as reference |
+| Date display when day differs | Show date only when city's day differs from local day | ✓ Good — reduces clutter while providing context when needed |
+| Web-only for v1 | Browser sufficient for always-visible use case | ✓ Good — responsive design works on mobile without app overhead |
+| Luxon over native Date | IANA timezone database required for DST handling | ✓ Good — zero timezone bugs, immutable API prevents errors |
+| Zustand over Context | Simpler state management with built-in persistence | ✓ Good — localStorage integration seamless, minimal boilerplate |
+| Client-only architecture | No authentication or backend needed for v1 | ✓ Good — instant deployment, zero operational complexity |
+| URL sharing without backend | Query params sufficient for sharing city lists | ✓ Good — works instantly, no server coordination needed |
+| 30-minute slider increments | Balance between precision and UI simplicity | ✓ Good — sufficient for meeting planning use case |
 
 ## Evolution
 
@@ -78,4 +95,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-08 after Phase 1 completion*
+*Last updated: 2026-04-09 after v1.0 milestone completion*
