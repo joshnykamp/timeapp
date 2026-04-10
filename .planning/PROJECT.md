@@ -62,12 +62,14 @@ When scheduling meetings, user needs to quickly input a potential time (e.g., "3
 
 ## Current State
 
+**v1.1 in progress** — Phase 4 complete: Dark mode infrastructure with automatic OS preference detection
+
 **v1.0 MVP shipped** — Full-featured timezone coordination tool deployed to production. Users can view real-time clocks for multiple cities, plan meetings with visual time conversion, organize cities into groups, and share setups via URL. All data persists locally with no backend required.
 
-**Tech stack:** React 19 + TypeScript + Vite 8 + Tailwind CSS 4.2 + Luxon 3.7 + Zustand 5.0  
+**Tech stack:** React 19 + TypeScript + Vite 8 + Tailwind CSS 4.2 + Luxon 3.7 + Zustand 5.0 + next-themes 0.4.6  
 **Codebase:** ~3,500 LOC TypeScript, 25 components, production bundle 165 kB gzipped  
 **Deployment:** https://timeapp-vert.vercel.app/ with automatic CI/CD  
-**Timeline:** Delivered in 1 day (April 8-9, 2026)
+**Timeline:** v1.0 delivered April 8-9, 2026; v1.1 Phase 4 completed April 10, 2026
 
 ## Constraints
 
@@ -106,4 +108,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-09 — v1.1 milestone started*
+*Last updated: 2026-04-10 — Phase 4 complete: Dark mode infrastructure*
