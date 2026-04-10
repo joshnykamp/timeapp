@@ -31,7 +31,7 @@ export function MeetingPlanner() {
   const sliderValue = timeToMinutes(meetingTime)
 
   return (
-    <div className="space-y-6 mb-6 p-6 bg-muted/50 rounded-lg">
+    <div className="space-y-6 mb-8 p-6 bg-muted/50 rounded-lg">
       <TimeInput value={meetingTime} onChange={handleTimeInputChange} />
       <TimelineSlider value={sliderValue} onChange={handleSliderChange} />
     </div>

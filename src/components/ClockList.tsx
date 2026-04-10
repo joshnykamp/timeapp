@@ -16,7 +16,7 @@ export function ClockList({ now, meetingTimestamp }: ClockListProps) {
   if (cities.length === 0) {
     return (
       <>
-        <div className="mb-4">
+        <div className="mb-6">
           <CityPicker />
         </div>
         <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -34,10 +34,10 @@ export function ClockList({ now, meetingTimestamp }: ClockListProps) {
   // Non-empty: render clock cards
   return (
     <>
-      <div className="mb-4">
+      <div className="mb-6">
         <CityPicker />
       </div>
-      <div className="space-y-4">
+      <div className="space-y-6">
         {cities.map((zone) => (
           <Clock
             key={zone}
