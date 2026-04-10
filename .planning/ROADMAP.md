@@ -49,7 +49,7 @@
   4. System preference changes (light to dark or vice versa) update app automatically
 **Plans:** 1 plan
 Plans:
-- [ ] 04-01-PLAN.md — Install next-themes, extend Zustand store, wire ThemeProvider, add theme sync
+- [x] 04-01-PLAN.md — Install next-themes, extend Zustand store, wire ThemeProvider, add theme sync
 
 ### Phase 5: Component Styling & Theme Toggle
 **Goal**: All components adapt correctly to light/dark modes and users can manually override theme
