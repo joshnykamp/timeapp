@@ -35,15 +35,17 @@ export function Clock({ zone, now, timeFormat, onRemove }: ClockProps) {
   return (
     <Card className={cn(
       "relative transition-colors duration-300",
-      isDaytime(dt) ? "bg-amber-50" : "bg-slate-900/10"
+      isDaytime(dt)
+        ? "bg-amber-50 dark:bg-amber-950/20"
+        : "bg-slate-900/10 dark:bg-slate-800/30"
     )}>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
         <CardTitle className="text-base font-semibold">
           {formatCityName(zone)}
         </CardTitle>
         <button
           onClick={onRemove}
-          className="p-2 rounded-md hover:bg-muted transition-colors"
+          className="size-11 flex items-center justify-center rounded-md hover:bg-muted transition-colors duration-200"
           aria-label={`Remove ${formatCityName(zone)}`}
         >
           <X className="h-4 w-4 text-muted-foreground" />
