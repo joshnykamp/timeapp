@@ -10,6 +10,7 @@ import { MeetingPlanner } from '@/components/MeetingPlanner'
 import { ModeToggle } from '@/components/ModeToggle'
 import { CityGroupSwitcher } from '@/components/CityGroupSwitcher'
 import { SharedViewBanner } from '@/components/SharedViewBanner'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 function App() {
   const [now, setNow] = useState(() => Date.now())
@@ -89,12 +90,13 @@ function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="bg-blue-600 text-white p-6">
+      <header className="bg-gray-900 dark:bg-gray-800 text-white p-6">
         <div className="flex items-center justify-between max-w-2xl mx-auto w-full">
           <h1 className="text-2xl font-semibold">Team Timezone Viewer</h1>
           <div className="flex items-center gap-3">
             <ModeToggle mode={mode} onToggle={handleModeToggle} />
             <CityGroupSwitcher />
+            <ThemeToggle />
             <Button
               variant="ghost"
               size="sm"
@@ -131,7 +133,7 @@ function App() {
         </div>
       </main>
 
-      <footer className="bg-gray-100 p-4 text-center text-gray-600">
+      <footer className="bg-muted p-4 text-center text-muted-foreground">
         <p className="text-sm">&copy; 2026 Team Timezone Viewer</p>
       </footer>
     </div>
