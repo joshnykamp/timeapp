@@ -63,8 +63,8 @@ Plans:
   5. All buttons, inputs, and cards follow minimal design patterns in both themes
 **Plans:** 2 plans
 Plans:
-- [ ] 05-01-PLAN.md — Create ThemeToggle component, transform header to monochrome, footer to semantic tokens
-- [ ] 05-02-PLAN.md — Refactor Clock day/night tinting for dark mode, apply generous spacing, polish buttons/inputs
+- [x] 05-01-PLAN.md — Create ThemeToggle component, transform header to monochrome, footer to semantic tokens
+- [x] 05-02-PLAN.md — Refactor Clock day/night tinting for dark mode, apply generous spacing, polish buttons/inputs
 
 ### Phase 6: Polish & FOUC Prevention
 **Goal**: Theme loads without visual flash and typography hierarchy is refined
