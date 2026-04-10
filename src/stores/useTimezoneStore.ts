@@ -7,6 +7,7 @@ interface TimezoneStore {
   meetingTime: string | null
   cityGroups: Record<string, { name: string; cities: string[] }>
   activeGroup: string
+  theme: 'light' | 'dark' | 'system'
   addCity: (city: string) => void
   removeCity: (city: string) => void
   setTimeFormat: (format: '12h' | '24h') => void
@@ -16,6 +17,7 @@ interface TimezoneStore {
   updateGroup: (id: string, name: string, cities: string[]) => void
   deleteGroup: (id: string) => void
   switchGroup: (id: string) => void
+  setTheme: (theme: 'light' | 'dark' | 'system') => void
 }
 
 export const useTimezoneStore = create<TimezoneStore>()(
@@ -33,6 +35,7 @@ export const useTimezoneStore = create<TimezoneStore>()(
       meetingTime: null,
       cityGroups: {},
       activeGroup: 'default',
+      theme: 'system',
       addCity: (city) =>
         set((state) => ({
           cities: state.cities.includes(city)
@@ -73,6 +76,7 @@ export const useTimezoneStore = create<TimezoneStore>()(
           const group = state.cityGroups[id]
           return group ? { activeGroup: id, cities: [...group.cities] } : {}
         }),
+      setTheme: (theme) => set({ theme }),
     }),
     {
       name: 'timezone-viewer-storage',
@@ -81,6 +85,7 @@ export const useTimezoneStore = create<TimezoneStore>()(
         timeFormat: state.timeFormat,
         cityGroups: state.cityGroups,
         activeGroup: state.activeGroup,
+        theme: state.theme,
       }),
     }
   )
