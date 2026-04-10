@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useTheme } from 'next-themes'
 import { useTimezoneStore } from '@/stores/useTimezoneStore'
 import { parseTimeInput } from '@/lib/timezones'
 import { encodeUrlState, decodeUrlState } from '@/lib/urlState'
@@ -20,6 +21,8 @@ function App() {
   const setTimeFormat = useTimezoneStore((state) => state.setTimeFormat)
   const meetingTime = useTimezoneStore((state) => state.meetingTime)
   const setMeetingTime = useTimezoneStore((state) => state.setMeetingTime)
+  const { resolvedTheme } = useTheme()
+  const setTheme = useTimezoneStore((state) => state.setTheme)
 
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000)
@@ -53,6 +56,13 @@ function App() {
     }
     return unsub
   }, [])
+
+  // Sync next-themes resolved theme to Zustand after hydration
+  useEffect(() => {
+    if (resolvedTheme) {
+      setTheme(resolvedTheme as 'light' | 'dark' | 'system')
+    }
+  }, [resolvedTheme, setTheme])
 
   // Clear meeting time when switching back to current mode
   const handleModeToggle = () => {
