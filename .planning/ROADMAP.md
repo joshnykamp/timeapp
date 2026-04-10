@@ -30,8 +30,8 @@
 
 ### v1.1 Design Refresh + Dark Mode (Phases 4-6)
 
-- [ ] **Phase 4: Dark Mode Infrastructure** (1 plan) — Install theme system and detect OS preference
-- [ ] **Phase 5: Component Styling & Theme Toggle** — Refactor components to use semantic tokens and add manual toggle
+- [x] **Phase 4: Dark Mode Infrastructure** (1/1 plans) — Install theme system and detect OS preference
+- [ ] **Phase 5: Component Styling & Theme Toggle** (2 plans) — Refactor components to use semantic tokens and add manual toggle
 - [ ] **Phase 6: Polish & FOUC Prevention** — Eliminate theme flash and verify accessibility
 
 ---
@@ -61,7 +61,10 @@ Plans:
   3. Clock day/night tinting displays appropriately in both light and dark themes
   4. App header uses monochrome styling without blue accent
   5. All buttons, inputs, and cards follow minimal design patterns in both themes
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 05-01-PLAN.md — Create ThemeToggle component, transform header to monochrome, footer to semantic tokens
+- [ ] 05-02-PLAN.md — Refactor Clock day/night tinting for dark mode, apply generous spacing, polish buttons/inputs
 
 ### Phase 6: Polish & FOUC Prevention
 **Goal**: Theme loads without visual flash and typography hierarchy is refined
@@ -77,4 +80,4 @@ Plans:
 
 ---
 *Roadmap created: 2026-04-08*
-*Last updated: 2026-04-10 (Phase 4 planned)*
+*Last updated: 2026-04-10 (Phase 5 planned)*
