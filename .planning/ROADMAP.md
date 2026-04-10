@@ -1,7 +1,7 @@
 # Roadmap: Team Timezone Viewer
 
 **Created:** 2026-04-08
-**Last updated:** 2026-04-09
+**Last updated:** 2026-04-10
 
 ## Milestones
 
@@ -30,7 +30,7 @@
 
 ### v1.1 Design Refresh + Dark Mode (Phases 4-6)
 
-- [ ] **Phase 4: Dark Mode Infrastructure** — Install theme system and detect OS preference
+- [ ] **Phase 4: Dark Mode Infrastructure** (1 plan) — Install theme system and detect OS preference
 - [ ] **Phase 5: Component Styling & Theme Toggle** — Refactor components to use semantic tokens and add manual toggle
 - [ ] **Phase 6: Polish & FOUC Prevention** — Eliminate theme flash and verify accessibility
 
@@ -47,7 +47,9 @@
   2. User with OS set to light mode sees light theme immediately on first visit
   3. User's theme preference persists after closing and reopening browser
   4. System preference changes (light to dark or vice versa) update app automatically
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 04-01-PLAN.md — Install next-themes, extend Zustand store, wire ThemeProvider, add theme sync
 
 ### Phase 5: Component Styling & Theme Toggle
 **Goal**: All components adapt correctly to light/dark modes and users can manually override theme
@@ -75,4 +77,4 @@
 
 ---
 *Roadmap created: 2026-04-08*
-*Last updated: 2026-04-09 (v1.1 milestone started)*
+*Last updated: 2026-04-10 (Phase 4 planned)*
